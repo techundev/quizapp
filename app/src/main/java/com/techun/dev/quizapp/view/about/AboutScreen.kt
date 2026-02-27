@@ -1,7 +1,9 @@
 package com.techun.dev.quizapp.view.about
 
+import android.widget.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,22 +12,29 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.BuildConfig
+import com.techun.dev.quizapp.R
 import com.techun.dev.quizapp.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.core.components.QuizText
 
@@ -46,9 +55,16 @@ fun AboutScreen() {
             QuizAsyncImage(
                 data = "https://avatars.githubusercontent.com/u/36089409?v=4",
                 modifier = Modifier
-                    .size(150.dp)
+                    .size(120.dp)
+                    .shadow(
+                        elevation = 15.dp,
+                        shape = CircleShape,
+                        clip = false,
+                        ambientColor = MaterialTheme.colorScheme.primary,
+                        spotColor = MaterialTheme.colorScheme.primary
+                    )
                     .clip(CircleShape)
-                    .border(4.dp, MaterialTheme.colorScheme.primary, CircleShape),
+                    .border(3.dp, MaterialTheme.colorScheme.primary, CircleShape),
                 contentScale = ContentScale.Crop,
                 contentDescription = "Logo"
             )
@@ -90,6 +106,24 @@ fun AboutScreen() {
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onBackground
             )
+            Spacer(modifier = Modifier.height(24.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                SocialMediaIcon(
+                    icon = painterResource(id = R.drawable.linkedin_logo),
+                    onClick = {})
+                Spacer(modifier = Modifier.width(20.dp))
+                SocialMediaIcon(
+                    icon = painterResource(id = R.drawable.github_logo),
+                    onClick = {})
+                Spacer(modifier = Modifier.width(20.dp))
+                SocialMediaIcon(
+                    icon = painterResource(id = R.drawable.fan_page_logo),
+                    onClick = {})
+            }
             Spacer(modifier = Modifier.weight(1f))
 
             QuizText(
@@ -98,6 +132,23 @@ fun AboutScreen() {
                 color = MaterialTheme.colorScheme.outline
             )
         }
+    }
+}
+
+@Composable
+fun SocialMediaIcon(icon: Painter, onClick: () -> Unit) {
+    IconButton(
+        onClick = onClick,
+        modifier = Modifier
+            .size(48.dp)
+            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), CircleShape)
+    ) {
+        Icon(
+            painter = icon,
+            contentDescription = null,
+            modifier = Modifier.size(24.dp),
+            tint = MaterialTheme.colorScheme.primary
+        )
     }
 }
 
