@@ -1,6 +1,5 @@
 package com.techun.dev.quizapp.view.about
 
-import android.widget.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -31,14 +30,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.BuildConfig
 import com.techun.dev.quizapp.R
 import com.techun.dev.quizapp.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.core.components.QuizText
 
-@Preview(showBackground = true)
 @Composable
 fun AboutScreen() {
     Scaffold { paddingValues ->
