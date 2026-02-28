@@ -11,23 +11,23 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun QuizOptionsGrid(
-    options: List<String>,
-    onOptionClick: (String) -> Unit
+    options: List<String>, onOptionClick: (Int) -> Unit
 ) {
     Column(
         modifier = Modifier.padding(bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        options.chunked(2).forEach { rowOptions ->
+        options.chunked(2).forEachIndexed { rowIndex, rowOptions ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                rowOptions.forEach { optionText ->
+                rowOptions.forEachIndexed { colIndex, optionText ->
+                    val actualIndex = (rowIndex * 2) + colIndex
                     QuizOptionButton(
                         text = optionText,
                         modifier = Modifier.weight(1f),
-                        onClick = { onOptionClick(optionText) },
+                        onClick = { onOptionClick(actualIndex) },
                     )
                 }
             }
