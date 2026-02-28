@@ -68,7 +68,8 @@ class MainActivity : ComponentActivity() {
                     currentIndex = 2,
                     totalQuestions = mockQuestions.size,
                     remainingTime = 30,
-                    onBackClick = { })
+                    onBackClick = { },
+                    onOptionSelected = {})
             }
         }
     }
