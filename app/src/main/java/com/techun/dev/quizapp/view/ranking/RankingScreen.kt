@@ -9,17 +9,21 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.techun.dev.quizapp.domain.models.UserScore
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.techun.dev.quizapp.view.ranking.components.QuizRankingItem
 import com.techun.dev.quizapp.view.ranking.components.QuizTopAppBar
 
 @Composable
-fun QuizRankingScreen(
-    rankingList: List<UserScore>,
+fun RankingScreen(
+    rankingViewModel: RankingViewModel = viewModel(),
     onBackClick: () -> Unit
 ) {
+    val uiState by rankingViewModel.uiState.collectAsStateWithLifecycle()
+
     Scaffold(
         topBar = { QuizTopAppBar(onBackClicked = {}) }) { paddingValues ->
         LazyColumn(
@@ -31,7 +35,7 @@ fun QuizRankingScreen(
         ) {
             item { Spacer(modifier = Modifier.height(8.dp)) }
 
-            itemsIndexed(rankingList) { index, score ->
+            itemsIndexed(uiState.scores) { index, score ->
                 QuizRankingItem(
                     position = index + 1, name = score.playerName, points = score.points
                 )
