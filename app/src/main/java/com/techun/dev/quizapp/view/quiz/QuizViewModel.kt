@@ -87,7 +87,8 @@ class QuizViewModel : ViewModel() {
         if (_uiState.value.currentIndex < _uiState.value.questions.size - 1) {
             _uiState.update {
                 it.copy(
-                    currentIndex = it.currentIndex + 1, timeLeft = 30
+                    currentIndex = it.currentIndex + 1,
+                    timeLeft = 5
                 )
             }
             startTimer()
@@ -100,6 +101,6 @@ class QuizViewModel : ViewModel() {
 data class QuizUiState(
     val questions: List<Question> = emptyList(),
     val currentIndex: Int = 0,
-    val timeLeft: Int = 30,
+    val timeLeft: Int = 5,
     val isQuizFinished: Boolean = false
 )
