@@ -21,8 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.techun.dev.quizapp.core.components.QuizAsyncImage
-import com.techun.dev.quizapp.core.components.QuizText
+import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
+import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.quiz.components.QuizOptionsGrid
 import com.techun.dev.quizapp.view.quiz.components.QuizProgressBar
 import com.techun.dev.quizapp.view.quiz.components.QuizQuestionTopAppBar

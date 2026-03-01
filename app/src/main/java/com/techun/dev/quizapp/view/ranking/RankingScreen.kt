@@ -19,13 +19,12 @@ import com.techun.dev.quizapp.view.ranking.components.QuizTopAppBar
 
 @Composable
 fun RankingScreen(
-    rankingViewModel: RankingViewModel = viewModel(),
-    onBackClick: () -> Unit
+    rankingViewModel: RankingViewModel = viewModel(), onBackClick: () -> Unit
 ) {
     val uiState by rankingViewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
-        topBar = { QuizTopAppBar(onBackClicked = {}) }) { paddingValues ->
+        topBar = { QuizTopAppBar(onBackClicked = { onBackClick() }) }) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()

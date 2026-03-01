@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.core.components
+package com.techun.dev.quizapp.view.core.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding

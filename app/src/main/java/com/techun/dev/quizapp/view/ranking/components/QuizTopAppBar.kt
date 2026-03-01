@@ -10,7 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontWeight
-import com.techun.dev.quizapp.core.components.QuizText
+import com.techun.dev.quizapp.view.core.components.QuizText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

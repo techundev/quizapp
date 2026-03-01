@@ -1,0 +1,59 @@
+package com.techun.dev.quizapp.view.core.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
+import com.techun.dev.quizapp.view.about.AboutScreen
+import com.techun.dev.quizapp.view.core.ex.back
+import com.techun.dev.quizapp.view.core.ex.navigateTo
+import com.techun.dev.quizapp.view.core.navigation.Routes.*
+import com.techun.dev.quizapp.view.home.HomeScreen
+import com.techun.dev.quizapp.view.quiz.QuizScreen
+import com.techun.dev.quizapp.view.ranking.RankingScreen
+
+@Composable
+fun NavigationWrapper() {
+    val backStack = rememberNavBackStack(Home)
+
+    NavDisplay(
+        backStack = backStack,
+        onBack = {
+            backStack.back()
+        },
+        entryProvider = entryProvider {
+            entry<Home> {
+                HomeScreen(
+                    navigateToPlay = {
+                        backStack.navigateTo(Quiz)
+                    },
+                    navigateToRanking = {
+                        backStack.navigateTo(Ranking)
+                    },
+                    navigateToAbout = {
+                        backStack.navigateTo(About)
+                    })
+            }
+            entry<Quiz> {
+                QuizScreen(
+                    onBackClick = {
+                        backStack.back()
+                    }
+                )
+            }
+            entry<Ranking> {
+                RankingScreen(
+                    onBackClick = {
+                        backStack.back()
+                    }
+                )
+            }
+            entry<About> {
+                AboutScreen(
+
+                )
+            }
+            entry<Error> { }
+        }
+    )
+}

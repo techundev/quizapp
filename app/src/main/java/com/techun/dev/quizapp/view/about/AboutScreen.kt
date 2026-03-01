@@ -33,8 +33,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.BuildConfig
 import com.techun.dev.quizapp.R
-import com.techun.dev.quizapp.core.components.QuizAsyncImage
-import com.techun.dev.quizapp.core.components.QuizText
+import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
+import com.techun.dev.quizapp.view.core.components.QuizText
 
 @Composable
 fun AboutScreen() {
