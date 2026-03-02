@@ -22,12 +22,9 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
     var totalScore by mutableStateOf(0)
         private set
     private var timerJob: Job? = null
+    private var feedbackJob: Job? = null
 
-    init {
-        loadQuestions()
-    }
-
-    private fun loadQuestions() = viewModelScope.launch {
+    fun loadQuestions() = viewModelScope.launch {
         val questions = getQuestion()
         _uiState.update {
             it.copy(
@@ -69,7 +66,8 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
             )
         }
 
-        viewModelScope.launch {
+        feedbackJob?.cancel()
+        feedbackJob = viewModelScope.launch {
             delay(2000)
             goToNextQuestion()
         }
@@ -107,11 +105,22 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
 
     fun resetQuiz() {
         timerJob?.cancel()
+        feedbackJob?.cancel()
         totalScore = 0
         _uiState.update {
             QuizUiState()
         }
-        loadQuestions()
+    }
+
+    fun onExitRequested() {
+        timerJob?.cancel()
+        feedbackJob?.cancel()
+        _uiState.update { it.copy(showExitDialog = true) }
+    }
+
+    fun onExitDismissed() {
+        _uiState.update { it.copy(showExitDialog = false) }
+        startTimer()
     }
 }
 
@@ -123,5 +132,6 @@ data class QuizUiState(
     val selectedOptionIndex: Int? = null,
     val isShowingFeedback: Boolean = false,
     val isScoreSaved: Boolean = false,
-    val isLoading: Boolean = true
+    val isLoading: Boolean = true,
+    val showExitDialog: Boolean = false
 )

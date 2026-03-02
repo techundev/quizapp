@@ -1,5 +1,6 @@
 package com.techun.dev.quizapp.view.quiz
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.view.core.components.QuizText
+import com.techun.dev.quizapp.view.quiz.components.QuizExitDialog
 import com.techun.dev.quizapp.view.quiz.components.QuizOptionsGrid
 import com.techun.dev.quizapp.view.quiz.components.QuizProgressBar
 import com.techun.dev.quizapp.view.quiz.components.QuizQuestionTopAppBar
@@ -45,6 +47,9 @@ fun QuizScreen(
     onBackClick: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        viewModel.loadQuestions()
+    }
     when {
         uiState.isLoading -> {
             Box(
@@ -85,7 +90,6 @@ fun QuizScreen(
                     })
             }
 
-            //Navigate
             LaunchedEffect(uiState.isScoreSaved) {
                 if (uiState.isScoreSaved) {
                     onNavigateToRanking()
@@ -93,10 +97,27 @@ fun QuizScreen(
                 }
             }
 
+            BackHandler {
+                viewModel.onExitRequested()
+            }
+
+            if (uiState.showExitDialog) {
+                QuizExitDialog(
+                    onConfirm = {
+                        viewModel.onExitDismissed()
+                        viewModel.resetQuiz()
+                        onBackClick()
+                    },
+                    onDismiss = {
+                        viewModel.onExitDismissed()
+                    }
+                )
+            }
+
             Scaffold(
                 topBar = {
                     QuizQuestionTopAppBar(
-                        remainingTime = uiState.timeLeft, onBackClicked = onBackClick
+                        remainingTime = uiState.timeLeft, onBackClicked = {viewModel.onExitRequested()}
                     )
                 }, containerColor = MaterialTheme.colorScheme.background
             ) { paddingValues ->

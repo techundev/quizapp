@@ -6,6 +6,6 @@ import androidx.compose.ui.unit.dp
 
 val shapes = Shapes(
     medium = RoundedCornerShape(16.dp) ,
-    large = RoundedCornerShape(30.dp),
+    large = RoundedCornerShape(28.dp),
     extraLarge = RoundedCornerShape(32.dp)
 )
