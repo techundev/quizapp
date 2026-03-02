@@ -1,6 +1,7 @@
 package com.techun.dev.quizapp.view.quiz
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,11 +9,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,6 +25,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.quiz.components.QuizOptionsGrid
@@ -38,87 +40,101 @@ fun QuizScreen(
     onNavigateToRanking: () -> Unit,
     onBackClick: () -> Unit
 ) {
-    val uiState by viewModel.uiState.collectAsState()
-    val currentQuestion = uiState.questions[uiState.currentIndex]
-    var playerName by remember { mutableStateOf("") }
-
-    if (uiState.isQuizFinished) {
-        QuizSaveScoreDialog(
-            totalScore = viewModel.totalScore,
-            playerName = playerName,
-            onNameChange = { playerName = it },
-            onConfirm = {
-                if (playerName.isNotBlank()) {
-                    viewModel.saveScore(playerName)
-                }
-            })
-    }
-
-    //Navigate
-    LaunchedEffect(uiState.isScoreSaved) {
-        if (uiState.isScoreSaved) {
-            onNavigateToRanking()
-            viewModel.resetQuiz()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    when {
+        uiState.isLoading -> {
+            Box(
+                modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         }
-    }
 
-    Scaffold(
-        topBar = {
-            QuizQuestionTopAppBar(
-                remainingTime = uiState.timeLeft, onBackClicked = onBackClick
-            )
-        }, containerColor = MaterialTheme.colorScheme.background
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(horizontal = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            QuizProgressBar(
-                totalSteps = uiState.questions.size, currentStep = uiState.currentIndex
-            )
+        else -> {
+            val currentQuestion = uiState.questions[uiState.currentIndex]
+            var playerName by remember { mutableStateOf("") }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            if (uiState.isQuizFinished) {
+                QuizSaveScoreDialog(
+                    totalScore = viewModel.totalScore,
+                    playerName = playerName,
+                    onNameChange = { playerName = it },
+                    onConfirm = {
+                        if (playerName.isNotBlank()) {
+                            viewModel.saveScore(playerName)
+                        }
+                    })
+            }
 
-            QuizText(
-                text = currentQuestion.text,
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold,
-                textAlign = TextAlign.Center
-            )
+            //Navigate
+            LaunchedEffect(uiState.isScoreSaved) {
+                if (uiState.isScoreSaved) {
+                    onNavigateToRanking()
+                    viewModel.resetQuiz()
+                }
+            }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Scaffold(
+                topBar = {
+                    QuizQuestionTopAppBar(
+                        remainingTime = uiState.timeLeft, onBackClicked = onBackClick
+                    )
+                }, containerColor = MaterialTheme.colorScheme.background
+            ) { paddingValues ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues)
+                        .padding(horizontal = 20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    QuizProgressBar(
+                        totalSteps = uiState.questions.size, currentStep = uiState.currentIndex
+                    )
 
-            QuizAsyncImage(
-                data = currentQuestion.imageUrl,
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(320.dp)
-                    .clip(RoundedCornerShape(28.dp))
-                    .border(
-                        1.dp,
-                        MaterialTheme.colorScheme.outline.copy(alpha = 0.2f),
-                        RoundedCornerShape(28.dp)
-                    ),
-                contentScale = ContentScale.Crop
-            )
+                    Spacer(modifier = Modifier.height(20.dp))
 
-            Spacer(modifier = Modifier.weight(1f))
+                    QuizText(
+                        text = currentQuestion.text,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.ExtraBold,
+                        textAlign = TextAlign.Center
+                    )
 
-            QuizOptionsGrid(
-                options = currentQuestion.options,
-                isShowingFeedback = uiState.isShowingFeedback,
-                selectedOptionIndex = uiState.selectedOptionIndex,
-                correctAnswerIndex = currentQuestion.correctAnswerIndex,
-                onOptionClick = { index ->
-                    if (!uiState.isShowingFeedback) {
-                        viewModel.onOptionSelected(index)
-                    }
-                })
+                    Spacer(modifier = Modifier.height(24.dp))
+
+                    QuizAsyncImage(
+                        data = currentQuestion.imageUrl,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(320.dp)
+                            .clip(RoundedCornerShape(28.dp))
+                            .border(
+                                1.dp,
+                                MaterialTheme.colorScheme.outline.copy(alpha = 0.2f),
+                                RoundedCornerShape(28.dp)
+                            ),
+                        contentScale = ContentScale.Crop
+                    )
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    QuizOptionsGrid(
+                        options = currentQuestion.options,
+                        isShowingFeedback = uiState.isShowingFeedback,
+                        selectedOptionIndex = uiState.selectedOptionIndex,
+                        correctAnswerIndex = currentQuestion.correctAnswerIndex,
+                        onOptionClick = { index ->
+                            if (!uiState.isShowingFeedback) {
+                                viewModel.onOptionSelected(index)
+                            }
+                        })
+                }
+            }
         }
     }
 }

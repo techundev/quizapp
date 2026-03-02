@@ -5,5 +5,6 @@ import com.techun.dev.quizapp.domain.models.UserScore
 
 interface QuizRepository {
     suspend fun getRandomQuestions(): List<Question>
+    suspend fun loadQuestion()
     suspend fun saveScore(userScore: UserScore)
 }

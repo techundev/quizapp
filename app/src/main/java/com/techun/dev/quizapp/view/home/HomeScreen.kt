@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -15,11 +16,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.view.core.components.QuizButton
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun HomeScreen(
-    navigateToPlay: () -> Unit, navigateToRanking: () -> Unit, navigateToAbout: () -> Unit
+    homeViewModel: HomeViewModel = koinViewModel(),
+    navigateToPlay: () -> Unit,
+    navigateToRanking: () -> Unit,
+    navigateToAbout: () -> Unit
 ) {
+    val isLoading = homeViewModel.isLoading
+
     Scaffold { paddingValues ->
         Box(
             modifier = Modifier
@@ -28,12 +35,16 @@ fun HomeScreen(
                 .background(MaterialTheme.colorScheme.background),
             contentAlignment = Alignment.Center
         ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                QuizButton(text = "Play", onclick = { navigateToPlay() })
-                Spacer(modifier = Modifier.height(16.dp))
-                QuizButton(text = "Ranking", onclick = { navigateToRanking() })
-                Spacer(modifier = Modifier.height(16.dp))
-                QuizButton(text = "About", onclick = { navigateToAbout() })
+            if (isLoading) {
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+            } else {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    QuizButton(text = "Play", onclick = { navigateToPlay() })
+                    Spacer(modifier = Modifier.height(16.dp))
+                    QuizButton(text = "Ranking", onclick = { navigateToRanking() })
+                    Spacer(modifier = Modifier.height(16.dp))
+                    QuizButton(text = "About", onclick = { navigateToAbout() })
+                }
             }
         }
     }

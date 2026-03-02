@@ -31,7 +31,8 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
         val questions = getQuestion()
         _uiState.update {
             it.copy(
-                questions = questions
+                questions = questions,
+                isLoading = false
             )
         }
         startTimer()
@@ -121,5 +122,6 @@ data class QuizUiState(
     val isQuizFinished: Boolean = false,
     val selectedOptionIndex: Int? = null,
     val isShowingFeedback: Boolean = false,
-    val isScoreSaved: Boolean = false
+    val isScoreSaved: Boolean = false,
+    val isLoading: Boolean = true
 )
