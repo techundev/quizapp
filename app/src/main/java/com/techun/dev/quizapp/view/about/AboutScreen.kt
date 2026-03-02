@@ -33,12 +33,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.BuildConfig
 import com.techun.dev.quizapp.R
+import com.techun.dev.quizapp.view.about.components.QuizAboutTopAppBar
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.view.core.components.QuizText
 
 @Composable
-fun AboutScreen() {
-    Scaffold { paddingValues ->
+fun AboutScreen(
+    onBackClick: () -> Unit
+) {
+    Scaffold(
+        topBar = {
+            QuizAboutTopAppBar(onBackClicked = { onBackClick() })
+        }
+    ) { paddingValues ->
         val appVersion = BuildConfig.VERSION_NAME
         Column(
             modifier = Modifier
@@ -122,12 +129,12 @@ fun AboutScreen() {
                     onClick = {})
             }
             Spacer(modifier = Modifier.weight(1f))
-
             QuizText(
                 text = "Versión $appVersion",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.outline
             )
+            Spacer(modifier = Modifier.weight(1f))
         }
     }
 }

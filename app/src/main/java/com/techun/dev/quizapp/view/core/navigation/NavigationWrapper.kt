@@ -7,7 +7,11 @@ import androidx.navigation3.ui.NavDisplay
 import com.techun.dev.quizapp.view.about.AboutScreen
 import com.techun.dev.quizapp.view.core.ex.back
 import com.techun.dev.quizapp.view.core.ex.navigateTo
-import com.techun.dev.quizapp.view.core.navigation.Routes.*
+import com.techun.dev.quizapp.view.core.navigation.Routes.About
+import com.techun.dev.quizapp.view.core.navigation.Routes.Error
+import com.techun.dev.quizapp.view.core.navigation.Routes.Home
+import com.techun.dev.quizapp.view.core.navigation.Routes.Quiz
+import com.techun.dev.quizapp.view.core.navigation.Routes.Ranking
 import com.techun.dev.quizapp.view.home.HomeScreen
 import com.techun.dev.quizapp.view.quiz.QuizScreen
 import com.techun.dev.quizapp.view.ranking.RankingScreen
@@ -50,7 +54,9 @@ fun NavigationWrapper() {
             }
             entry<About> {
                 AboutScreen(
-
+                    onBackClick = {
+                        backStack.back()
+                    }
                 )
             }
             entry<Error> { }

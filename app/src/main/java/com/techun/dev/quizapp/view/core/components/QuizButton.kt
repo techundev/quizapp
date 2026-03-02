@@ -51,6 +51,7 @@ fun QuizButton(
             text = text.uppercase(),
             modifier = Modifier.padding(vertical = 8.dp),
             style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.background,
             fontWeight = FontWeight.Bold
         )
     }
