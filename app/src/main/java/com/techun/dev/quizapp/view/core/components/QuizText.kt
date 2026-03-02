@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.core.components
+package com.techun.dev.quizapp.view.core.components
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text

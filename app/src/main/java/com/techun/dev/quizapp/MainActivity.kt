@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.techun.dev.quizapp.ui.theme.QuizAppTheme
-import com.techun.dev.quizapp.view.ranking.RankingScreen
+import com.techun.dev.quizapp.view.core.navigation.NavigationWrapper
 
 class MainActivity : ComponentActivity() {
 
@@ -14,8 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             QuizAppTheme {
-                RankingScreen(
-                    onBackClick = { })
+                NavigationWrapper()
             }
         }
     }

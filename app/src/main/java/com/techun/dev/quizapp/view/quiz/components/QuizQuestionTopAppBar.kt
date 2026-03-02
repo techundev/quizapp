@@ -24,7 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.R
-import com.techun.dev.quizapp.core.components.QuizText
+import com.techun.dev.quizapp.view.core.components.QuizText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

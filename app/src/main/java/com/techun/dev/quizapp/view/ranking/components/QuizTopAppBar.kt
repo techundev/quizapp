@@ -1,5 +1,8 @@
 package com.techun.dev.quizapp.view.ranking.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -9,8 +12,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import com.techun.dev.quizapp.core.components.QuizText
+import androidx.compose.ui.unit.dp
+import com.techun.dev.quizapp.view.core.components.QuizText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -19,18 +24,25 @@ fun QuizTopAppBar(
 ) {
     CenterAlignedTopAppBar(
         navigationIcon = {
-            IconButton(onClick = onBackClicked) {
-                Icon(
-                    imageVector = Icons.Filled.ArrowBack,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurface
+        IconButton(
+            onClick = onBackClicked,
+            modifier = Modifier
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .background(
+                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f), CircleShape
                 )
-            }
-        }, title = {
-            QuizText("TOP 10 RANKING", fontWeight = FontWeight.Black)
-        }, colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = MaterialTheme.colorScheme.background,
-            titleContentColor = MaterialTheme.colorScheme.primary
-        )
+        ) {
+            Icon(
+                imageVector = Icons.Filled.ArrowBack,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground
+            )
+        }
+    }, title = {
+        QuizText("TOP 10 RANKING", fontWeight = FontWeight.Black)
+    }, colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+        containerColor = MaterialTheme.colorScheme.background,
+        titleContentColor = MaterialTheme.colorScheme.primary
+    )
     )
 }

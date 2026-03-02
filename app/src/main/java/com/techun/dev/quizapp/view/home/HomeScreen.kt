@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.techun.dev.quizapp.core.components.QuizButton
+import com.techun.dev.quizapp.view.core.components.QuizButton
 
 @Composable
 fun HomeScreen(

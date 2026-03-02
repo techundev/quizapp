@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.core.components
+package com.techun.dev.quizapp.view.core.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -51,6 +51,7 @@ fun QuizButton(
             text = text.uppercase(),
             modifier = Modifier.padding(vertical = 8.dp),
             style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.background,
             fontWeight = FontWeight.Bold
         )
     }
