@@ -89,8 +89,7 @@ class QuizViewModel : ViewModel() {
 
         _uiState.update {
             it.copy(
-                selectedOptionIndex = optionIndex,
-                isShowingFeedback = true
+                selectedOptionIndex = optionIndex, isShowingFeedback = true
             )
         }
 
@@ -116,11 +115,29 @@ class QuizViewModel : ViewModel() {
         } else {
             _uiState.update {
                 it.copy(
-                    isQuizFinished = true,
-                    isShowingFeedback = false)
+                    isQuizFinished = true, isShowingFeedback = false
+                )
             }
         }
     }
+
+    fun saveScore(playerName: String) {
+        _uiState.update {
+            it.copy(
+                isScoreSaved = true
+            )
+        }
+    }
+
+    fun resetQuiz() {
+        timerJob?.cancel()
+        _uiState.update {
+            QuizUiState(questions = mockQuestions)
+        }
+        totalScore = 0
+        startTimer()
+    }
+
 }
 
 data class QuizUiState(
@@ -129,5 +146,6 @@ data class QuizUiState(
     val timeLeft: Int = 5,
     val isQuizFinished: Boolean = false,
     val selectedOptionIndex: Int? = null,
-    val isShowingFeedback: Boolean = false
+    val isShowingFeedback: Boolean = false,
+    val isScoreSaved: Boolean = false
 )
