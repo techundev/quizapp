@@ -2,6 +2,8 @@ package com.techun.dev.quizapp.view.core.components
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
@@ -13,10 +15,20 @@ fun QuizTextField(
     modifier: Modifier = Modifier,
     label: String = "",
     shape: Shape = MaterialTheme.shapes.medium,
+    colors: TextFieldColors = OutlinedTextFieldDefaults.colors(),
+    singleLine: Boolean = false,
 ) {
-    OutlinedTextField(modifier = modifier, shape = shape, label = {
-        QuizText(
-            text = label,
-        )
-    }, value = value, onValueChange = { onValueChange(it) })
+    OutlinedTextField(
+        modifier = modifier,
+        shape = shape,
+        label = {
+            QuizText(
+                text = label,
+            )
+        },
+        value = value,
+        onValueChange = { onValueChange(it) },
+        colors = colors,
+        singleLine = singleLine
+    )
 }
