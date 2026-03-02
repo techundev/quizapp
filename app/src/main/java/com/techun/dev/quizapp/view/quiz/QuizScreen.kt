@@ -24,17 +24,19 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.quiz.components.QuizOptionsGrid
 import com.techun.dev.quizapp.view.quiz.components.QuizProgressBar
 import com.techun.dev.quizapp.view.quiz.components.QuizQuestionTopAppBar
 import com.techun.dev.quizapp.view.quiz.components.QuizSaveScoreDialog
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun QuizScreen(
-    viewModel: QuizViewModel = viewModel(), onNavigateToRanking: () -> Unit, onBackClick: () -> Unit
+    viewModel: QuizViewModel = koinViewModel(),
+    onNavigateToRanking: () -> Unit,
+    onBackClick: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val currentQuestion = uiState.questions[uiState.currentIndex]
