@@ -78,22 +78,47 @@ class QuizViewModel : ViewModel() {
     }
 
     fun onOptionSelected(optionIndex: Int) {
-        val currentQuestion = _uiState.value.questions[_uiState.value.currentIndex]
+        timerJob?.cancel()
 
-        if (optionIndex == currentQuestion.correctAnswerIndex) {
-            totalScore += 10 + _uiState.value.timeLeft
+        val currentQuestion = _uiState.value.questions[_uiState.value.currentIndex]
+        val isCorrect = optionIndex == currentQuestion.correctAnswerIndex
+
+        if (isCorrect) {
+            totalScore += _uiState.value.timeLeft
         }
 
-        if (_uiState.value.currentIndex < _uiState.value.questions.size - 1) {
+        _uiState.update {
+            it.copy(
+                selectedOptionIndex = optionIndex,
+                isShowingFeedback = true
+            )
+        }
+
+        viewModelScope.launch {
+            delay(2000)
+            goToNextQuestion()
+        }
+    }
+
+    private fun goToNextQuestion() {
+        val state = _uiState.value
+
+        if (state.currentIndex < state.questions.size - 1) {
             _uiState.update {
                 it.copy(
                     currentIndex = it.currentIndex + 1,
-                    timeLeft = 5
+                    timeLeft = 5,
+                    selectedOptionIndex = null,
+                    isShowingFeedback = false
                 )
             }
             startTimer()
         } else {
-            _uiState.update { it.copy(isQuizFinished = true) }
+            _uiState.update {
+                it.copy(
+                    isQuizFinished = true,
+                    isShowingFeedback = false)
+            }
         }
     }
 }
@@ -102,5 +127,7 @@ data class QuizUiState(
     val questions: List<Question> = emptyList(),
     val currentIndex: Int = 0,
     val timeLeft: Int = 5,
-    val isQuizFinished: Boolean = false
+    val isQuizFinished: Boolean = false,
+    val selectedOptionIndex: Int? = null,
+    val isShowingFeedback: Boolean = false
 )

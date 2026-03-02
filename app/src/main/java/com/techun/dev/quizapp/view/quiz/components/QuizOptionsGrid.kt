@@ -8,10 +8,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.techun.dev.quizapp.domain.models.OptionState
 
 @Composable
 fun QuizOptionsGrid(
-    options: List<String>, onOptionClick: (Int) -> Unit
+    options: List<String>,
+    onOptionClick: (Int) -> Unit,
+    isShowingFeedback: Boolean,
+    selectedOptionIndex: Int?,
+    correctAnswerIndex: Int
 ) {
     Column(
         modifier = Modifier.padding(bottom = 32.dp),
@@ -24,8 +29,17 @@ fun QuizOptionsGrid(
             ) {
                 rowOptions.forEachIndexed { colIndex, optionText ->
                     val actualIndex = (rowIndex * 2) + colIndex
+
+                    val optionState = when {
+                        !isShowingFeedback -> OptionState.Neutral
+                        actualIndex == correctAnswerIndex -> OptionState.Correct
+                        actualIndex == selectedOptionIndex -> OptionState.Incorrect
+                        else -> OptionState.Disabled
+                    }
+
                     QuizOptionButton(
                         text = optionText,
+                        optionState = optionState,
                         modifier = Modifier.weight(1f),
                         onClick = { onOptionClick(actualIndex) },
                     )

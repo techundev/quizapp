@@ -87,8 +87,13 @@ fun QuizScreen(
 
             QuizOptionsGrid(
                 options = currentQuestion.options,
+                isShowingFeedback = uiState.isShowingFeedback,
+                selectedOptionIndex = uiState.selectedOptionIndex,
+                correctAnswerIndex = currentQuestion.correctAnswerIndex,
                 onOptionClick = { index ->
-                    viewModel.onOptionSelected(index)
+                    if (!uiState.isShowingFeedback) {
+                        viewModel.onOptionSelected(index)
+                    }
                 }
             )
         }
