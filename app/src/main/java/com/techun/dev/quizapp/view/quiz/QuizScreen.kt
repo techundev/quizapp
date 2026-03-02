@@ -57,8 +57,8 @@ fun QuizScreen(
     //Navigate
     LaunchedEffect(uiState.isScoreSaved) {
         if (uiState.isScoreSaved) {
-            viewModel.resetQuiz()
             onNavigateToRanking()
+            viewModel.resetQuiz()
         }
     }
 
