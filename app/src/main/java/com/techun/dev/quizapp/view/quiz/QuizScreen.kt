@@ -22,10 +22,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.imageLoader
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.quiz.components.QuizOptionsGrid
@@ -55,6 +59,19 @@ fun QuizScreen(
         else -> {
             val currentQuestion = uiState.questions[uiState.currentIndex]
             var playerName by remember { mutableStateOf("") }
+
+            val context = LocalContext.current
+            LaunchedEffect(uiState.currentIndex) {
+                val nextIndex = uiState.currentIndex + 1
+                if (nextIndex < uiState.questions.size) {
+                    val nextImageUrl = uiState.questions[nextIndex].imageUrl
+                    val request = ImageRequest.Builder(context)
+                        .data(nextImageUrl)
+                        .diskCachePolicy(CachePolicy.ENABLED)
+                        .build()
+                    context.imageLoader.enqueue(request)
+                }
+            }
 
             if (uiState.isQuizFinished) {
                 QuizSaveScoreDialog(
