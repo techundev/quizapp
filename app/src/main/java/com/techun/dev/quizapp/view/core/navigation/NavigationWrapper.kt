@@ -13,9 +13,11 @@ import com.techun.dev.quizapp.view.core.navigation.Routes.Error
 import com.techun.dev.quizapp.view.core.navigation.Routes.Home
 import com.techun.dev.quizapp.view.core.navigation.Routes.Quiz
 import com.techun.dev.quizapp.view.core.navigation.Routes.Ranking
+import com.techun.dev.quizapp.view.core.navigation.Routes.Settings
 import com.techun.dev.quizapp.view.home.HomeScreen
 import com.techun.dev.quizapp.view.quiz.QuizScreen
 import com.techun.dev.quizapp.view.ranking.RankingScreen
+import com.techun.dev.quizapp.view.settings.SettingScreen
 
 @Composable
 fun NavigationWrapper() {
@@ -34,6 +36,9 @@ fun NavigationWrapper() {
                     },
                     navigateToRanking = {
                         backStack.navigateTo(Ranking)
+                    },
+                    navigateToSettings = {
+                        backStack.navigateTo(Settings)
                     },
                     navigateToAbout = {
                         backStack.navigateTo(About)
@@ -54,6 +59,13 @@ fun NavigationWrapper() {
                     onBackClick = {
                         backStack.back()
                     }
+                )
+            }
+            entry<Settings> {
+                SettingScreen(
+//                    onBackClick = {
+//                        backStack.back()
+//                    }
                 )
             }
             entry<About> {

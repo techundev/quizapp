@@ -23,6 +23,7 @@ fun HomeScreen(
     homeViewModel: HomeViewModel = koinViewModel(),
     navigateToPlay: () -> Unit,
     navigateToRanking: () -> Unit,
+    navigateToSettings: () -> Unit,
     navigateToAbout: () -> Unit
 ) {
     val isLoading = homeViewModel.isLoading
@@ -42,6 +43,8 @@ fun HomeScreen(
                     QuizButton(text = "Play", onclick = { navigateToPlay() })
                     Spacer(modifier = Modifier.height(16.dp))
                     QuizButton(text = "Ranking", onclick = { navigateToRanking() })
+                    Spacer(modifier = Modifier.height(16.dp))
+                    QuizButton(text = "Settings", onclick = { navigateToSettings() })
                     Spacer(modifier = Modifier.height(16.dp))
                     QuizButton(text = "About", onclick = { navigateToAbout() })
                 }

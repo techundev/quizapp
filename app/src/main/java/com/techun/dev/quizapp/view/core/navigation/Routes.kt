@@ -18,4 +18,7 @@ sealed class Routes : NavKey {
 
     @Serializable
     object Error : Routes()
+
+    @Serializable
+    object Settings : Routes()
 }
