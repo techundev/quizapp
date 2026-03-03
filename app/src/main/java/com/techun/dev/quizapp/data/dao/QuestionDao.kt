@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.data
+package com.techun.dev.quizapp.data.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
@@ -8,7 +8,7 @@ import com.techun.dev.quizapp.data.entity.QuestionEntity
 
 @Dao
 interface QuestionDao {
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.Companion.REPLACE)
     suspend fun insertAll(questions: List<QuestionEntity>)
 
     @Query("SELECT * FROM questionentity ORDER BY RANDOM() LIMIT 10")

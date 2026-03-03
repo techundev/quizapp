@@ -1,4 +1,6 @@
-package com.techun.dev.quizapp.domain.models
+package com.techun.dev.quizapp.data.utils
+
+import com.techun.dev.quizapp.domain.models.Question
 
 object DataSource {
     val mockQuestions = listOf(

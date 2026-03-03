@@ -33,6 +33,7 @@ import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.view.core.components.QuizText
+import com.techun.dev.quizapp.view.quiz.components.QuizErrorScreen
 import com.techun.dev.quizapp.view.quiz.components.QuizExitDialog
 import com.techun.dev.quizapp.view.quiz.components.QuizOptionsGrid
 import com.techun.dev.quizapp.view.quiz.components.QuizProgressBar
@@ -50,6 +51,7 @@ fun QuizScreen(
     LaunchedEffect(Unit) {
         viewModel.loadQuestions()
     }
+
     when {
         uiState.isLoading -> {
             Box(
@@ -61,6 +63,14 @@ fun QuizScreen(
             }
         }
 
+        uiState.errorMessage != null -> {
+            QuizErrorScreen(
+                errorMessage = uiState.errorMessage!!, onBackClick = {
+                    viewModel.resetQuiz()
+                    onBackClick()
+                })
+        }
+
         else -> {
             val currentQuestion = uiState.questions[uiState.currentIndex]
             val context = LocalContext.current
@@ -69,10 +79,8 @@ fun QuizScreen(
                 val nextIndex = uiState.currentIndex + 1
                 if (nextIndex < uiState.questions.size) {
                     val nextImageUrl = uiState.questions[nextIndex].imageUrl
-                    val request = ImageRequest.Builder(context)
-                        .data(nextImageUrl)
-                        .diskCachePolicy(CachePolicy.ENABLED)
-                        .build()
+                    val request = ImageRequest.Builder(context).data(nextImageUrl)
+                        .diskCachePolicy(CachePolicy.ENABLED).build()
                     context.imageLoader.enqueue(request)
                 }
             }
@@ -89,24 +97,20 @@ fun QuizScreen(
             }
 
             if (uiState.showExitDialog) {
-                QuizExitDialog(
-                    onConfirm = {
-                        viewModel.onExitDismissed()
-                        viewModel.resetQuiz()
-                        onBackClick()
-                    },
-                    onDismiss = {
-                        viewModel.onExitDismissed()
-                    }
-                )
+                QuizExitDialog(onConfirm = {
+                    viewModel.onExitDismissed()
+                    viewModel.resetQuiz()
+                    onBackClick()
+                }, onDismiss = {
+                    viewModel.onExitDismissed()
+                })
             }
 
             Scaffold(
                 topBar = {
                     QuizQuestionTopAppBar(
                         remainingTime = uiState.timeLeft,
-                        onBackClicked = { viewModel.onExitRequested() }
-                    )
+                        onBackClicked = { viewModel.onExitRequested() })
                 }, containerColor = MaterialTheme.colorScheme.background
             ) { paddingValues ->
                 Column(

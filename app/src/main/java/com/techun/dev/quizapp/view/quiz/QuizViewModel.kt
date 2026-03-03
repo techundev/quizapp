@@ -1,12 +1,11 @@
 package com.techun.dev.quizapp.view.quiz
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.techun.dev.quizapp.domain.models.Question
+import com.techun.dev.quizapp.domain.models.UserScore
 import com.techun.dev.quizapp.domain.usecases.GetQuestionUseCase
+import com.techun.dev.quizapp.domain.usecases.SaveScoreUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +15,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 
-class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
+class QuizViewModel(
+    private val getQuestion: GetQuestionUseCase,
+    private val saveScoreUseCase: SaveScoreUseCase
+) : ViewModel() {
     private val _uiState = MutableStateFlow(QuizUiState(timeLeft = QUESTION_TIME_SECONDS))
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
 
@@ -103,19 +105,32 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
         }
     }
 
-    fun saveScore() {
-        _uiState.update {
-            it.copy(
-                isScoreSaved = true
+    fun saveScore() = viewModelScope.launch {
+        runCatching {
+            saveScoreUseCase(
+                UserScore(
+                    playerName = _uiState.value.playerName,
+                    points = _uiState.value.totalScore
+                )
             )
+        }.onSuccess {
+            _uiState.update {
+                it.copy(
+                    isScoreSaved = true, errorMessage = null
+                )
+            }
+        }.onFailure {
+            _uiState.update { it.copy(errorMessage = "Error al guardar") }
         }
+
+
     }
 
     fun resetQuiz() {
         timerJob?.cancel()
         feedbackJob?.cancel()
         _uiState.update {
-            QuizUiState()
+            QuizUiState(timeLeft = QUESTION_TIME_SECONDS)
         }
     }
 
@@ -140,8 +155,9 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
 data class QuizUiState(
     val questions: List<Question> = emptyList(),
     val playerName: String = "",
+    val errorMessage: String? = null,
     val currentIndex: Int = 0,
-    val timeLeft: Int = 5,
+    val timeLeft: Int = 0,
     val totalScore: Int = 0,
     val selectedOptionIndex: Int? = null,
     val isQuizFinished: Boolean = false,

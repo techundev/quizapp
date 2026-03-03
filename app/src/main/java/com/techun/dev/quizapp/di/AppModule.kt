@@ -6,6 +6,7 @@ import com.techun.dev.quizapp.data.QuizRepositoryImpl
 import com.techun.dev.quizapp.domain.repository.QuizRepository
 import com.techun.dev.quizapp.domain.usecases.GetQuestionUseCase
 import com.techun.dev.quizapp.domain.usecases.LoadQuestionUseCase
+import com.techun.dev.quizapp.domain.usecases.SaveScoreUseCase
 import com.techun.dev.quizapp.view.home.HomeViewModel
 import com.techun.dev.quizapp.view.quiz.QuizViewModel
 import org.koin.android.ext.koin.androidContext
@@ -30,11 +31,15 @@ val roomModule = module {
     single {
         get<QuizDatabase>().questionDao()
     }
+    single {
+        get<QuizDatabase>().scoreDao()
+    }
 }
 
 val quizModule = module {
     singleOf(::QuizRepositoryImpl) { bind<QuizRepository>() }
     factoryOf(::GetQuestionUseCase)
+    factoryOf(::SaveScoreUseCase)
     viewModelOf(::QuizViewModel)
 }
 

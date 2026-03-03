@@ -1,14 +1,21 @@
 package com.techun.dev.quizapp.data
 
 import android.util.Log
+import com.techun.dev.quizapp.data.dao.QuestionDao
+import com.techun.dev.quizapp.data.dao.ScoreDao
 import com.techun.dev.quizapp.data.entity.toDomain
-import com.techun.dev.quizapp.domain.models.DataSource
+import com.techun.dev.quizapp.data.utils.DataSource
 import com.techun.dev.quizapp.domain.models.Question
 import com.techun.dev.quizapp.domain.models.UserScore
 import com.techun.dev.quizapp.domain.models.toEntity
 import com.techun.dev.quizapp.domain.repository.QuizRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
-class QuizRepositoryImpl(private val questionDao: QuestionDao) : QuizRepository {
+class QuizRepositoryImpl(
+    private val questionDao: QuestionDao,
+    private val scoreDao: ScoreDao
+) : QuizRepository {
     override suspend fun getRandomQuestions(): List<Question> {
         val questions = questionDao.getRandomQuestions()
         Log.d("QuizRepo", "Preguntas obtenidas: ${questions.size}")
@@ -26,6 +33,12 @@ class QuizRepositoryImpl(private val questionDao: QuestionDao) : QuizRepository 
     }
 
     override suspend fun saveScore(userScore: UserScore) {
-        TODO("Not yet implemented")
+        scoreDao.insertScore(userScore.toEntity())
+    }
+
+    override fun getTopScores(): Flow<List<UserScore>> {
+        return scoreDao.getTopScores().map { entities ->
+            entities.map { it.toDomain() }
+        }
     }
 }
