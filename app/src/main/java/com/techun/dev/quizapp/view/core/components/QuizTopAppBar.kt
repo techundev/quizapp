@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.view.about.components
+package com.techun.dev.quizapp.view.core.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun QuizAboutTopAppBar(
+fun QuizTopAppBar(
     onBackClicked: () -> Unit,
 ) {
     Box(
