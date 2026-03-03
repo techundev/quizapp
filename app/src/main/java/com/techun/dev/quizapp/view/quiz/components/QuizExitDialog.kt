@@ -22,10 +22,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.techun.dev.quizapp.R
 import com.techun.dev.quizapp.view.core.components.QuizText
 
 @Composable
@@ -45,21 +47,16 @@ fun QuizExitDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Default.Warning,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.size(48.dp)
-                )
+
                 QuizText(
-                    text = "¿Salir del quiz?",
+                    text = stringResource(R.string.exit_dialog_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
                 QuizText(
-                    text = "Si sales ahora, no se guardará ningún progreso ni puntuación.",
+                    text = stringResource(R.string.exit_dialog_description),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                     textAlign = TextAlign.Center
@@ -69,7 +66,6 @@ fun QuizExitDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // Botón cancelar
                     OutlinedButton(
                         onClick = onDismiss,
                         modifier = Modifier
@@ -81,13 +77,12 @@ fun QuizExitDialog(
                         )
                     ) {
                         QuizText(
-                            text = "Continuar",
+                            text = stringResource(R.string.exit_dialog_button_positive),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold
                         )
                     }
 
-                    // Botón confirmar salida
                     Button(
                         onClick = onConfirm,
                         modifier = Modifier
@@ -99,7 +94,7 @@ fun QuizExitDialog(
                         )
                     ) {
                         QuizText(
-                            text = "Salir",
+                            text = stringResource(R.string.exit_dialog_button_exit),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color.White

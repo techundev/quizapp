@@ -28,14 +28,15 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.BuildConfig
 import com.techun.dev.quizapp.R
-import com.techun.dev.quizapp.view.core.components.QuizTopAppBar
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.view.core.components.QuizText
+import com.techun.dev.quizapp.view.core.components.QuizTopAppBar
 
 @Composable
 fun AboutScreen(
@@ -44,8 +45,7 @@ fun AboutScreen(
     Scaffold(
         topBar = {
             QuizTopAppBar(onBackClicked = { onBackClick() })
-        }
-    ) { paddingValues ->
+        }) { paddingValues ->
         val appVersion = BuildConfig.VERSION_NAME
         Column(
             modifier = Modifier
@@ -85,29 +85,42 @@ fun AboutScreen(
             )
             Spacer(modifier = Modifier.height(32.dp))
             Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
+                modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surface
-                ),
-                elevation = CardDefaults.cardElevation(8.dp)
+                ), elevation = CardDefaults.cardElevation(8.dp)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     QuizText(
-                        text = "Stack Tecnológico",
+                        text = stringResource(R.string.about_screen_title_stack),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-                    TechnologyItem(label = "Lenguaje", tech = "Kotlin 2.0")
-                    TechnologyItem("UI", "Jetpack Compose (Material 3)")
-                    TechnologyItem("Arquitectura", "MVVM + Clean Architecture")
-                    TechnologyItem("Persistencia", "Room Database")
-                    TechnologyItem("Asincronía", "Coroutines & Flow")
+                    TechnologyItem(
+                        label = stringResource(R.string.about_screen_language_title),
+                        tech = "Kotlin 2.0"
+                    )
+                    TechnologyItem(
+                        label = stringResource(R.string.about_screen_title_ui),
+                        tech = "Jetpack Compose (Material 3)"
+                    )
+                    TechnologyItem(
+                        label = stringResource(R.string.about_screen_title_architecture),
+                        tech = "MVVM + Clean Architecture"
+                    )
+                    TechnologyItem(
+                        label = stringResource(R.string.about_screen_title_pesistance),
+                        tech = "Room Database"
+                    )
+                    TechnologyItem(
+                        label = stringResource(R.string.about_screen_title_async),
+                        tech = "Coroutines & Flow"
+                    )
                 }
             }
             Spacer(modifier = Modifier.height(24.dp))
             QuizText(
-                text = "Este proyecto forma parte de la Carrera Técnica en Desarrollo Android, diseñada para enseñar gestión de estados, timers y persistencia de datos.",
+                text = stringResource(R.string.about_screen_description_project),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onBackground
@@ -119,20 +132,17 @@ fun AboutScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 SocialMediaIcon(
-                    icon = painterResource(id = R.drawable.linkedin_logo),
-                    onClick = {})
+                    icon = painterResource(id = R.drawable.linkedin_logo), onClick = {})
                 Spacer(modifier = Modifier.width(20.dp))
                 SocialMediaIcon(
-                    icon = painterResource(id = R.drawable.github_logo),
-                    onClick = {})
+                    icon = painterResource(id = R.drawable.github_logo), onClick = {})
                 Spacer(modifier = Modifier.width(20.dp))
                 SocialMediaIcon(
-                    icon = painterResource(id = R.drawable.fan_page_logo),
-                    onClick = {})
+                    icon = painterResource(id = R.drawable.fan_page_logo), onClick = {})
             }
             Spacer(modifier = Modifier.weight(1f))
             QuizText(
-                text = "Versión $appVersion",
+                text = stringResource(R.string.about_screen_version, appVersion),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.outline
             )

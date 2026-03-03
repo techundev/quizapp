@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">QuizApp</string>
+    <string name="about_screen_title_stack">Tech Stack</string>
+    <string name="about_screen_language_title">Language</string>
+    <string name="about_screen_title_ui">UI</string>
+    <string name="about_screen_title_architecture">Architecture</string>
+    <string name="about_screen_title_pesistance">Persistence</string>
+    <string name="about_screen_title_async">Async</string>
+    <string name="about_screen_description_project">This project is part of the Android Development Technical Career, designed to teach state management, timers and data persistence.</string>
+    <string name="about_screen_version">Version %1$s</string>
+    <string name="settings_screen_title_quiz_mode">Quiz Mode</string>
+    <string name="settings_screen_title_quistion_count">Question Count</string>
+    <string name="settings_screen_title_app_language">App Language</string>
+    <string name="settings_screen_save_settings">Save Settings</string>
+    <string name="settings_screen_settings_saved">Settings saved!</string>
+    <string name="settings_screen_relaxed_title">Relaxed</string>
+    <string name="settings_screen_relaxed_desc">30s per question, no pressure</string>
+    <string name="settings_screen_normal_title">Normal</string>
+    <string name="settings_screen_normal_desc">20s per question, the classic</string>
+    <string name="settings_screen_speed_title">Challenge</string>
+    <string name="settings_screen_speed_desc">10s per question, do you dare?</string>
+    <string name="ranking_screen_empty_data">No scores yet</string>
+    <string name="ranking_screen_top_scores">TOP 10 RANKING</string>
+    <string name="save_score_dialog_title">Quiz Finished!</string>
+    <string name="save_score_dialog_description">Enter your name to save your score</string>
+    <string name="save_score_dialog_text_field_label">Your name...</string>
+    <string name="save_score_dialog_btn_save"><![CDATA[Save & See Ranking]]></string>
+    <string name="exit_dialog_title">Leave the quiz?</string>
+    <string name="exit_dialog_description">If you leave now, no progress or score will be saved.</string>
+    <string name="exit_dialog_button_positive">Continue</string>
+    <string name="exit_dialog_button_exit">Exit</string>
+    <string name="quiz_error_screen_button_back">Back to home</string>
+    <string name="home_screen_action_play">Play</string>
+    <string name="home_screen_action_ranking">Ranking</string>
+    <string name="home_screen_action_settings">Settings</string>
+    <string name="home_screen_action_about">About</string>
+</resources>

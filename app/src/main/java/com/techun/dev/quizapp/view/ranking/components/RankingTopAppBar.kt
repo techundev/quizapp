@@ -13,8 +13,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.techun.dev.quizapp.R
 import com.techun.dev.quizapp.view.core.components.QuizText
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,7 +41,7 @@ fun RankingTopAppBar(
             )
         }
     }, title = {
-        QuizText("TOP 10 RANKING", fontWeight = FontWeight.Black)
+        QuizText(stringResource(R.string.ranking_screen_top_scores), fontWeight = FontWeight.Black)
     }, colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
         containerColor = MaterialTheme.colorScheme.background,
         titleContentColor = MaterialTheme.colorScheme.primary
