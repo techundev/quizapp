@@ -11,6 +11,7 @@ import com.techun.dev.quizapp.domain.usecases.SaveScoreUseCase
 import com.techun.dev.quizapp.view.home.HomeViewModel
 import com.techun.dev.quizapp.view.quiz.QuizViewModel
 import com.techun.dev.quizapp.view.ranking.RankingViewModel
+import com.techun.dev.quizapp.view.settings.SettingViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
@@ -55,3 +56,6 @@ val homeModule = module {
     viewModelOf(::HomeViewModel)
 }
 
+val settingsModule = module {
+    viewModelOf(::SettingViewModel)
+}

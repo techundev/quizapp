@@ -32,12 +32,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,16 +42,16 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.techun.dev.quizapp.domain.models.AppLanguage
 import com.techun.dev.quizapp.domain.models.QuizMode
 import com.techun.dev.quizapp.domain.models.QuizModeInfo
 import com.techun.dev.quizapp.view.core.components.QuizButton
 import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.core.components.QuizTopAppBar
-import kotlinx.coroutines.delay
+import org.koin.compose.viewmodel.koinViewModel
 
 private val Indigo = Color(0xFF6366F1)
 private val PracticeGreen = Color(0xFF2E7D32)
@@ -98,27 +94,16 @@ private val quizModes = listOf(
 
 private val questionOptions = listOf(5, 10, 15, 20, 25, 30)
 
-@Preview(showBackground = true)
 @Composable
 fun SettingScreen(/* onBackClick: () -> Unit*/
+                  settingViewModel: SettingViewModel = koinViewModel()
 ) {
+    val uiState by settingViewModel.uiState.collectAsStateWithLifecycle()
+
     Scaffold(
         topBar = {
             QuizTopAppBar(onBackClicked = { /*onBackClick()*/ })
         }) { paddingValues ->
-
-
-        var selectedMode by remember { mutableStateOf(QuizMode.PRACTICE) }
-        var selectedCount by remember { mutableIntStateOf(10) }
-        var selectedLanguage by remember { mutableStateOf(AppLanguage.SPANISH) }
-        var showSaved by remember { mutableStateOf(false) }
-
-        LaunchedEffect(showSaved) {
-            if (showSaved) {
-                delay(2000); showSaved = false
-            }
-        }
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -139,9 +124,18 @@ fun SettingScreen(/* onBackClick: () -> Unit*/
                         .padding(top = 20.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(20.dp)
                 ) {
-                    SectionQuizMode(selectedMode) { selectedMode = it }
-                    SectionQuestionCount(selectedCount) { selectedCount = it }
-                    SectionLanguage(selectedLanguage) { selectedLanguage = it }
+                    SectionQuizMode(
+                        selectedMode = uiState.selectedMode,
+                        onModeSelected = settingViewModel::onModeSelected
+                    )
+                    SectionQuestionCount(
+                        selectedCount = uiState.selectedCount,
+                        onCountSelected = settingViewModel::onCountSelected
+                    )
+                    SectionLanguage(
+                        selectedLanguage = uiState.selectedLanguage,
+                        onLanguageSelected = settingViewModel::onLanguageSelected
+                    )
                     SaveButton {
                         //onSaveClick(selectedMode, selectedCount, selectedLanguage)
                         //showSaved = true
@@ -211,20 +205,14 @@ private fun QuizModeCard(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                info.icon,
-                null,
-                tint = Color.White,
-                modifier = Modifier.size(22.dp)
+                info.icon, null, tint = Color.White, modifier = Modifier.size(22.dp)
             )
         }
 
         // Textos
         Column(Modifier.weight(1f)) {
             QuizText(
-                info.title,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 14.sp,
-                color = textColor
+                info.title, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = textColor
             )
             QuizText(
                 info.description,
