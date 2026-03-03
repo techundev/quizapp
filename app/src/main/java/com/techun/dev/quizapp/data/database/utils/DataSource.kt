@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.data.utils
+package com.techun.dev.quizapp.data.database.utils
 
 import com.techun.dev.quizapp.domain.models.Question
 

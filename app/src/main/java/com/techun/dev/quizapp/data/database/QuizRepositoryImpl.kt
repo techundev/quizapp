@@ -1,16 +1,17 @@
-package com.techun.dev.quizapp.data
+package com.techun.dev.quizapp.data.database
 
 import android.util.Log
-import com.techun.dev.quizapp.data.dao.QuestionDao
-import com.techun.dev.quizapp.data.dao.ScoreDao
-import com.techun.dev.quizapp.data.entity.toDomain
-import com.techun.dev.quizapp.data.utils.DataSource
+import com.techun.dev.quizapp.data.database.dao.QuestionDao
+import com.techun.dev.quizapp.data.database.dao.ScoreDao
+import com.techun.dev.quizapp.data.database.entity.toDomain
+import com.techun.dev.quizapp.data.database.utils.DataSource
 import com.techun.dev.quizapp.domain.models.Question
 import com.techun.dev.quizapp.domain.models.UserScore
 import com.techun.dev.quizapp.domain.models.toEntity
 import com.techun.dev.quizapp.domain.repository.QuizRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlin.collections.map
 
 class QuizRepositoryImpl(
     private val questionDao: QuestionDao,
