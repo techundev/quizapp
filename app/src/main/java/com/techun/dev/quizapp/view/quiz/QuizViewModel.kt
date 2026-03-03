@@ -39,7 +39,9 @@ class QuizViewModel(
             val questions = getQuestion(settings.questionCount)
             _uiState.update {
                 it.copy(
-                    questions = questions, isLoading = false
+                    questions = questions,
+                    isLoading = false,
+                    timeLeft = settings.mode.timeSeconds
                 )
             }
             startTimer()

@@ -50,24 +50,24 @@ private val quizModes = listOf(
     QuizModeInfo(
         QuizMode.PRACTICE,
         Icons.Default.Edit,
-        "Práctica",
-        "Sin límite de tiempo, con pistas",
+        "Relajado",
+        "30s por pregunta, sin presión",
         PracticeGreen,
         PracticeGreenBg
     ),
     QuizModeInfo(
         QuizMode.EXAM,
         Icons.Default.Star,
-        "Examen",
-        "Condiciones reales de evaluación",
+        "Normal",
+        "20s por pregunta, el clásico",
         ExamBlue,
         ExamBlueBg
     ),
     QuizModeInfo(
         QuizMode.SPEED,
         Icons.Default.PlayArrow,
-        "Velocidad",
-        "Contra reloj, máxima adrenalina",
+        "Desafío",
+        "10s por pregunta, ¿te atreves?",
         SpeedOrange,
         SpeedOrangeBg
     ),
