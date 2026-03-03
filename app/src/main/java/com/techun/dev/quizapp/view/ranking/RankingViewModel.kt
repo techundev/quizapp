@@ -1,27 +1,30 @@
 package com.techun.dev.quizapp.view.ranking
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.techun.dev.quizapp.domain.models.UserScore
+import com.techun.dev.quizapp.domain.usecases.GetTopScoresUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-class RankingViewModel : ViewModel() {
-    val mockRanking = listOf(
-        UserScore(playerName = "Anakin_Sky", points = 95),
-        UserScore(playerName = "Ahsoka_Tano", points = 88),
-        UserScore(playerName = "DinDjarin", points = 82),
-        UserScore(playerName = "GroguFan", points = 75),
-        UserScore(playerName = "ObiWan_Kenobi", points = 70),
-        UserScore(playerName = "Techun_Dev", points = 65),
-        UserScore(playerName = "DroidLover", points = 58),
-        UserScore(playerName = "KyloRen_99", points = 45),
-        UserScore(playerName = "Rey_Skywalker", points = 30),
-        UserScore(playerName = "Chewbacca", points = 12)
-    )
-
-    private val _uiState = MutableStateFlow(RankingUiState(scores = mockRanking))
+class RankingViewModel(
+    private val getTopScores: GetTopScoresUseCase
+) : ViewModel() {
+    private val _uiState = MutableStateFlow(RankingUiState())
     val uiState: StateFlow<RankingUiState> = _uiState.asStateFlow()
+
+    init {
+        loadScore()
+    }
+
+    private fun loadScore() = viewModelScope.launch {
+        getTopScores().collect { scores ->
+            _uiState.update { it.copy(scores = scores) }
+        }
+    }
 
 }
 
