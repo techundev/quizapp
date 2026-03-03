@@ -1,6 +1,6 @@
 package com.techun.dev.quizapp.domain.models
 
-import com.techun.dev.quizapp.data.entity.QuestionEntity
+import com.techun.dev.quizapp.data.database.entity.QuestionEntity
 
 data class Question(
     val text: String,

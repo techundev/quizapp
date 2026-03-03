@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.data.entity
+package com.techun.dev.quizapp.data.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

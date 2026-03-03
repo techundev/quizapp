@@ -1,6 +1,6 @@
 package com.techun.dev.quizapp.domain.models
 
-import com.techun.dev.quizapp.data.entity.UserScoreEntity
+import com.techun.dev.quizapp.data.database.entity.UserScoreEntity
 
 data class UserScore(
     val playerName: String,

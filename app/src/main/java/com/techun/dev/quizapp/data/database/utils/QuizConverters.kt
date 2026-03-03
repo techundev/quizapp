@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.data.utils
+package com.techun.dev.quizapp.data.database.utils
 
 import androidx.room.TypeConverter
 import kotlinx.serialization.json.Json
