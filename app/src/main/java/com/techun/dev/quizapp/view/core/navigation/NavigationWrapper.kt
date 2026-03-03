@@ -63,9 +63,9 @@ fun NavigationWrapper() {
             }
             entry<Settings> {
                 SettingScreen(
-//                    onBackClick = {
-//                        backStack.back()
-//                    }
+                    onBackClick = {
+                        backStack.back()
+                    }
                 )
             }
             entry<About> {

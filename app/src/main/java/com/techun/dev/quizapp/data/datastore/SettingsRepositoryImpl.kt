@@ -7,11 +7,9 @@ import kotlinx.coroutines.flow.Flow
 class SettingsRepositoryImpl(
     private val dataStore: SettingsDataStore
 ) : SettingsRepository {
-    override fun getSettings(): Flow<QuizSettings> {
-        TODO("Not yet implemented")
-    }
+    override fun getSettings(): Flow<QuizSettings> = dataStore.settingsFlow
 
     override suspend fun saveSettings(settings: QuizSettings) {
-        TODO("Not yet implemented")
+        dataStore.saveSettings(settings)
     }
 }

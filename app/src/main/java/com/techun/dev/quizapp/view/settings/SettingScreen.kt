@@ -95,14 +95,14 @@ private val quizModes = listOf(
 private val questionOptions = listOf(5, 10, 15, 20, 25, 30)
 
 @Composable
-fun SettingScreen(/* onBackClick: () -> Unit*/
-                  settingViewModel: SettingViewModel = koinViewModel()
+fun SettingScreen(
+    onBackClick: () -> Unit, settingViewModel: SettingViewModel = koinViewModel()
 ) {
     val uiState by settingViewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
-            QuizTopAppBar(onBackClicked = { /*onBackClick()*/ })
+            QuizTopAppBar(onBackClicked = { onBackClick() })
         }) { paddingValues ->
         Box(
             modifier = Modifier
@@ -136,10 +136,7 @@ fun SettingScreen(/* onBackClick: () -> Unit*/
                         selectedLanguage = uiState.selectedLanguage,
                         onLanguageSelected = settingViewModel::onLanguageSelected
                     )
-                    SaveButton {
-                        //onSaveClick(selectedMode, selectedCount, selectedLanguage)
-                        //showSaved = true
-                    }
+                    SaveButton(settingViewModel::saveSettings)
                 }
             }
         }
