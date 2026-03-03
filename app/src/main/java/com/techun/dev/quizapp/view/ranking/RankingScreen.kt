@@ -1,5 +1,6 @@
 package com.techun.dev.quizapp.view.ranking
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.ranking.components.QuizRankingItem
-import com.techun.dev.quizapp.view.ranking.components.QuizTopAppBar
+import com.techun.dev.quizapp.view.ranking.components.RankingTopAppBar
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -33,12 +34,13 @@ fun RankingScreen(
     val uiState by rankingViewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
-        topBar = { QuizTopAppBar(onBackClicked = { onBackClick() }) }) { paddingValues ->
+        topBar = { RankingTopAppBar(onBackClicked = { onBackClick() }) }) { paddingValues ->
         if (uiState.scores.isEmpty()) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(paddingValues),
+                    .padding(paddingValues)
+                    .background(MaterialTheme.colorScheme.background),
                 contentAlignment = Alignment.Center
             ) {
                 Column(

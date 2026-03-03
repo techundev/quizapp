@@ -33,7 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.BuildConfig
 import com.techun.dev.quizapp.R
-import com.techun.dev.quizapp.view.about.components.QuizAboutTopAppBar
+import com.techun.dev.quizapp.view.core.components.QuizTopAppBar
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
 import com.techun.dev.quizapp.view.core.components.QuizText
 
@@ -43,7 +43,7 @@ fun AboutScreen(
 ) {
     Scaffold(
         topBar = {
-            QuizAboutTopAppBar(onBackClicked = { onBackClick() })
+            QuizTopAppBar(onBackClicked = { onBackClick() })
         }
     ) { paddingValues ->
         val appVersion = BuildConfig.VERSION_NAME
@@ -85,9 +85,11 @@ fun AboutScreen(
             )
             Spacer(modifier = Modifier.height(32.dp))
             Card(
-                modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surface
-                ), elevation = CardDefaults.cardElevation(8.dp)
+                ),
+                elevation = CardDefaults.cardElevation(8.dp)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     QuizText(

@@ -19,7 +19,7 @@ import com.techun.dev.quizapp.view.core.components.QuizText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun QuizTopAppBar(
+fun RankingTopAppBar(
     onBackClicked: () -> Unit,
 ) {
     CenterAlignedTopAppBar(
