@@ -1,8 +1,15 @@
 package com.techun.dev.quizapp.domain.models
 
+import com.techun.dev.quizapp.data.entity.UserScoreEntity
+
 data class UserScore(
-    val id: Int = 0,
     val playerName: String,
     val points: Int,
-    val date: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+fun UserScore.toEntity() = UserScoreEntity(
+    playerName = playerName,
+    points = points,
+    date = createdAt
 )

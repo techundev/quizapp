@@ -1,6 +1,9 @@
 package com.techun.dev.quizapp
 
 import android.app.Application
+import com.techun.dev.quizapp.di.homeModule
+import com.techun.dev.quizapp.di.quizModule
+import com.techun.dev.quizapp.di.roomModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -11,7 +14,11 @@ class QuizApp : Application() {
         startKoin {
             androidLogger()
             androidContext(this@QuizApp)
-            //module()
+            modules(
+                roomModule,
+                homeModule,
+                quizModule
+            )
         }
     }
 }

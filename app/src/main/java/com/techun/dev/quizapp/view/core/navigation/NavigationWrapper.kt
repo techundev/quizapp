@@ -6,6 +6,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.techun.dev.quizapp.view.about.AboutScreen
 import com.techun.dev.quizapp.view.core.ex.back
+import com.techun.dev.quizapp.view.core.ex.navigateAndClear
 import com.techun.dev.quizapp.view.core.ex.navigateTo
 import com.techun.dev.quizapp.view.core.navigation.Routes.About
 import com.techun.dev.quizapp.view.core.navigation.Routes.Error
@@ -40,6 +41,9 @@ fun NavigationWrapper() {
             }
             entry<Quiz> {
                 QuizScreen(
+                    onNavigateToRanking = {
+                        backStack.navigateAndClear(Ranking)
+                    },
                     onBackClick = {
                         backStack.back()
                     }
