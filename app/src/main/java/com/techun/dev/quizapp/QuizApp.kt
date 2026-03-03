@@ -3,6 +3,7 @@ package com.techun.dev.quizapp
 import android.app.Application
 import com.techun.dev.quizapp.di.homeModule
 import com.techun.dev.quizapp.di.quizModule
+import com.techun.dev.quizapp.di.rankingModule
 import com.techun.dev.quizapp.di.roomModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -17,7 +18,8 @@ class QuizApp : Application() {
             modules(
                 roomModule,
                 homeModule,
-                quizModule
+                quizModule,
+                rankingModule
             )
         }
     }
