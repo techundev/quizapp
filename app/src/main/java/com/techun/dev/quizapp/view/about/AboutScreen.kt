@@ -85,9 +85,11 @@ fun AboutScreen(
             )
             Spacer(modifier = Modifier.height(32.dp))
             Card(
-                modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surface
-                ), elevation = CardDefaults.cardElevation(8.dp)
+                ),
+                elevation = CardDefaults.cardElevation(8.dp)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     QuizText(
