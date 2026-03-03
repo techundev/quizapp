@@ -57,7 +57,6 @@ import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.core.components.QuizTopAppBar
 import kotlinx.coroutines.delay
 
-private val DarkNavy = Color(0xFF1A1A2E)
 private val Indigo = Color(0xFF6366F1)
 private val PracticeGreen = Color(0xFF2E7D32)
 private val PracticeGreenBg = Color(0xFFE8F5E9)
@@ -68,7 +67,6 @@ private val SpeedOrangeBg = Color(0xFFFFF3E0)
 private val Amber = Color(0xFFF59E0B)
 private val AmberDark = Color(0xFFF97316)
 private val Emerald = Color(0xFF10B981)
-private val SurfaceGray = Color(0xFFF8F9FA)
 private val BorderGray = Color(0xFFE0E0E0)
 
 private val quizModes = listOf(
