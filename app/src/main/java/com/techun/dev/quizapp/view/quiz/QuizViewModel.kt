@@ -5,17 +5,20 @@ import androidx.lifecycle.viewModelScope
 import com.techun.dev.quizapp.domain.models.Question
 import com.techun.dev.quizapp.domain.models.UserScore
 import com.techun.dev.quizapp.domain.usecases.GetQuestionUseCase
+import com.techun.dev.quizapp.domain.usecases.GetSettingsUseCase
 import com.techun.dev.quizapp.domain.usecases.SaveScoreUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 
 class QuizViewModel(
+    private val getSettingsUseCase: GetSettingsUseCase,
     private val getQuestion: GetQuestionUseCase,
     private val saveScoreUseCase: SaveScoreUseCase
 ) : ViewModel() {
@@ -31,9 +34,9 @@ class QuizViewModel(
 
 
     fun loadQuestions() {
-        if (_uiState.value.questions.isNotEmpty()) return
         viewModelScope.launch {
-            val questions = getQuestion()
+            val settings = getSettingsUseCase().first()
+            val questions = getQuestion(settings.questionCount)
             _uiState.update {
                 it.copy(
                     questions = questions, isLoading = false

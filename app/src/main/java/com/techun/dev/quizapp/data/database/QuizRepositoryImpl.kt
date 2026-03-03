@@ -17,8 +17,8 @@ class QuizRepositoryImpl(
     private val questionDao: QuestionDao,
     private val scoreDao: ScoreDao
 ) : QuizRepository {
-    override suspend fun getRandomQuestions(): List<Question> {
-        val questions = questionDao.getRandomQuestions()
+    override suspend fun getRandomQuestions(count: Int): List<Question> {
+        val questions = questionDao.getRandomQuestions(count)
         Log.d("QuizRepo", "Preguntas obtenidas: ${questions.size}")
         return questions.map { it.toDomain() }
     }

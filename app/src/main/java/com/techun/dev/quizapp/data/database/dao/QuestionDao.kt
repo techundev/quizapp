@@ -11,8 +11,8 @@ interface QuestionDao {
     @Insert(onConflict = OnConflictStrategy.Companion.REPLACE)
     suspend fun insertAll(questions: List<QuestionEntity>)
 
-    @Query("SELECT * FROM questionentity ORDER BY RANDOM() LIMIT 10")
-    suspend fun getRandomQuestions(): List<QuestionEntity>
+    @Query("SELECT * FROM questionentity ORDER BY RANDOM() LIMIT :count")
+    suspend fun getRandomQuestions(count: Int): List<QuestionEntity>
 
     @Query("SELECT COUNT(*) FROM questionentity")
     suspend fun getCount(): Int

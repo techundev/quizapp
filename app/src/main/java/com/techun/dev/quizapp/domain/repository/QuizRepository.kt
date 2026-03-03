@@ -5,7 +5,7 @@ import com.techun.dev.quizapp.domain.models.UserScore
 import kotlinx.coroutines.flow.Flow
 
 interface QuizRepository {
-    suspend fun getRandomQuestions(): List<Question>
+    suspend fun getRandomQuestions(count: Int): List<Question>
     suspend fun loadQuestion()
     suspend fun saveScore(userScore: UserScore)
 
