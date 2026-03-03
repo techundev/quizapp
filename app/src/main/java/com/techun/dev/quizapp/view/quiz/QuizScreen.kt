@@ -63,9 +63,8 @@ fun QuizScreen(
 
         else -> {
             val currentQuestion = uiState.questions[uiState.currentIndex]
-            var playerName by remember { mutableStateOf("") }
-
             val context = LocalContext.current
+
             LaunchedEffect(uiState.currentIndex) {
                 val nextIndex = uiState.currentIndex + 1
                 if (nextIndex < uiState.questions.size) {
@@ -76,18 +75,6 @@ fun QuizScreen(
                         .build()
                     context.imageLoader.enqueue(request)
                 }
-            }
-
-            if (uiState.isQuizFinished) {
-                QuizSaveScoreDialog(
-                    totalScore = viewModel.totalScore,
-                    playerName = playerName,
-                    onNameChange = { playerName = it },
-                    onConfirm = {
-                        if (playerName.isNotBlank()) {
-                            viewModel.saveScore(playerName)
-                        }
-                    })
             }
 
             LaunchedEffect(uiState.isScoreSaved) {
@@ -117,7 +104,8 @@ fun QuizScreen(
             Scaffold(
                 topBar = {
                     QuizQuestionTopAppBar(
-                        remainingTime = uiState.timeLeft, onBackClicked = {viewModel.onExitRequested()}
+                        remainingTime = uiState.timeLeft,
+                        onBackClicked = { viewModel.onExitRequested() }
                     )
                 }, containerColor = MaterialTheme.colorScheme.background
             ) { paddingValues ->
@@ -167,8 +155,18 @@ fun QuizScreen(
                         selectedOptionIndex = uiState.selectedOptionIndex,
                         correctAnswerIndex = currentQuestion.correctAnswerIndex,
                         onOptionClick = { index ->
-                            if (!uiState.isShowingFeedback) {
-                                viewModel.onOptionSelected(index)
+                            viewModel.onOptionSelected(index)
+                        })
+                }
+
+                if (uiState.isQuizFinished) {
+                    QuizSaveScoreDialog(
+                        totalScore = uiState.totalScore,
+                        playerName = uiState.playerName,
+                        onNameChange = { viewModel.onPlayerNameChanged(it) },
+                        onConfirm = {
+                            if (uiState.playerName.isNotBlank()) {
+                                viewModel.saveScore()
                             }
                         })
                 }

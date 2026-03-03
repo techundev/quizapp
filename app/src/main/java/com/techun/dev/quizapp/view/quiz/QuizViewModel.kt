@@ -15,24 +15,30 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+
 class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
-    private val _uiState = MutableStateFlow(QuizUiState())
+    private val _uiState = MutableStateFlow(QuizUiState(timeLeft = QUESTION_TIME_SECONDS))
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
 
-    var totalScore by mutableStateOf(0)
-        private set
     private var timerJob: Job? = null
     private var feedbackJob: Job? = null
 
-    fun loadQuestions() = viewModelScope.launch {
-        val questions = getQuestion()
-        _uiState.update {
-            it.copy(
-                questions = questions,
-                isLoading = false
-            )
+    companion object {
+        private const val QUESTION_TIME_SECONDS = 5
+    }
+
+
+    fun loadQuestions() {
+        if (_uiState.value.questions.isNotEmpty()) return
+        viewModelScope.launch {
+            val questions = getQuestion()
+            _uiState.update {
+                it.copy(
+                    questions = questions, isLoading = false
+                )
+            }
+            startTimer()
         }
-        startTimer()
     }
 
     private fun startTimer() {
@@ -51,13 +57,15 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
     }
 
     fun onOptionSelected(optionIndex: Int) {
+        if (_uiState.value.isShowingFeedback) return
+
         timerJob?.cancel()
 
         val currentQuestion = _uiState.value.questions[_uiState.value.currentIndex]
         val isCorrect = optionIndex == currentQuestion.correctAnswerIndex
 
         if (isCorrect) {
-            totalScore += _uiState.value.timeLeft
+            _uiState.update { it.copy(totalScore = it.totalScore + it.timeLeft) }
         }
 
         _uiState.update {
@@ -80,7 +88,7 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
             _uiState.update {
                 it.copy(
                     currentIndex = it.currentIndex + 1,
-                    timeLeft = 5,
+                    timeLeft = QUESTION_TIME_SECONDS,
                     selectedOptionIndex = null,
                     isShowingFeedback = false
                 )
@@ -95,7 +103,7 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
         }
     }
 
-    fun saveScore(playerName: String) {
+    fun saveScore() {
         _uiState.update {
             it.copy(
                 isScoreSaved = true
@@ -106,7 +114,6 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
     fun resetQuiz() {
         timerJob?.cancel()
         feedbackJob?.cancel()
-        totalScore = 0
         _uiState.update {
             QuizUiState()
         }
@@ -120,16 +127,24 @@ class QuizViewModel(private val getQuestion: GetQuestionUseCase) : ViewModel() {
 
     fun onExitDismissed() {
         _uiState.update { it.copy(showExitDialog = false) }
-        startTimer()
+        if (!_uiState.value.isQuizFinished) startTimer()
+    }
+
+    fun onPlayerNameChanged(playerName: String) {
+        _uiState.update { state ->
+            state.copy(playerName = playerName)
+        }
     }
 }
 
 data class QuizUiState(
     val questions: List<Question> = emptyList(),
+    val playerName: String = "",
     val currentIndex: Int = 0,
     val timeLeft: Int = 5,
-    val isQuizFinished: Boolean = false,
+    val totalScore: Int = 0,
     val selectedOptionIndex: Int? = null,
+    val isQuizFinished: Boolean = false,
     val isShowingFeedback: Boolean = false,
     val isScoreSaved: Boolean = false,
     val isLoading: Boolean = true,
