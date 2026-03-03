@@ -31,7 +31,10 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -99,11 +102,18 @@ fun SettingScreen(
     onBackClick: () -> Unit, settingViewModel: SettingViewModel = koinViewModel()
 ) {
     val uiState by settingViewModel.uiState.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
 
-    Scaffold(
-        topBar = {
-            QuizTopAppBar(onBackClicked = { onBackClick() })
-        }) { paddingValues ->
+    LaunchedEffect(uiState.showSavedFeedback) {
+        if (uiState.showSavedFeedback) {
+            snackbarHostState.showSnackbar("¡Ajustes guardados!")
+            settingViewModel.onFeedbackShown()
+        }
+    }
+
+    Scaffold(topBar = {
+        QuizTopAppBar(onBackClicked = { onBackClick() })
+    }, snackbarHost = { SnackbarHost(snackbarHostState) }) { paddingValues ->
         Box(
             modifier = Modifier
                 .fillMaxSize()

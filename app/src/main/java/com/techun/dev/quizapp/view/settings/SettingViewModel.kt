@@ -64,6 +64,12 @@ class SettingViewModel(
             it.copy(selectedLanguage = language)
         }
     }
+
+    fun onFeedbackShown() {
+        _uiState.update {
+            it.copy(showSavedFeedback = false)
+        }
+    }
 }
 
 data class SettingsUiState(
