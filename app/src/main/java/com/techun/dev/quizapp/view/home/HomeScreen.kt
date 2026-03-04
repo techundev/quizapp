@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.techun.dev.quizapp.R
+import com.techun.dev.quizapp.domain.models.GreetingsType
 import com.techun.dev.quizapp.domain.models.MenuAction
 import com.techun.dev.quizapp.view.core.components.QuizText
 import org.koin.compose.viewmodel.koinViewModel
@@ -61,6 +62,10 @@ fun HomeScreen(
     navigateToAbout: () -> Unit
 ) {
     val isLoading = homeViewModel.isLoading
+    val greetingsMessage = when (homeViewModel.greetingsType) {
+        GreetingsType.WELCOME -> stringResource(R.string.home_screen_grettings)
+        GreetingsType.WELCOME_BACK -> stringResource(R.string.home_screen_welcome_back)
+    }
 
     Scaffold { paddingValues ->
         Column(
@@ -78,7 +83,7 @@ fun HomeScreen(
                 }
             } else {
                 Spacer(modifier = Modifier.height(20.dp))
-                HeaderHome()
+                HeaderHome(greetings = greetingsMessage)
                 Spacer(modifier = Modifier.height(20.dp))
                 PlayButton(onClick = navigateToPlay)
                 Spacer(modifier = Modifier.height(16.dp))
@@ -93,7 +98,7 @@ fun HomeScreen(
 }
 
 @Composable
-fun HeaderHome() {
+fun HeaderHome(greetings: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -103,7 +108,7 @@ fun HeaderHome() {
     ) {
         Column {
             QuizText(
-                text = stringResource(R.string.home_screen_grettings).uppercase(),
+                text = greetings.uppercase(),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.45f),
                 fontSize = 16.sp,
