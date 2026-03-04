@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat.enableEdgeToEdge
 import com.techun.dev.quizapp.ui.theme.QuizAppTheme
 import com.techun.dev.quizapp.view.core.navigation.NavigationWrapper
 

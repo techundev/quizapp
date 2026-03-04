@@ -37,13 +37,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.techun.dev.quizapp.R
-import com.techun.dev.quizapp.domain.models.AppLanguage
 import com.techun.dev.quizapp.domain.models.QuizMode
 import com.techun.dev.quizapp.domain.models.QuizModeInfo
 import com.techun.dev.quizapp.view.core.components.QuizButton
 import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.core.components.QuizTopAppBar
-import com.techun.dev.quizapp.view.settings.components.LanguageCard
 import com.techun.dev.quizapp.view.settings.components.QuestionChip
 import com.techun.dev.quizapp.view.settings.components.QuizModeCard
 import org.koin.compose.viewmodel.koinViewModel
@@ -119,10 +117,6 @@ fun SettingScreen(
                         selectedCount = uiState.selectedCount,
                         onCountSelected = settingViewModel::onCountSelected
                     )
-                    SectionLanguage(
-                        selectedLanguage = uiState.selectedLanguage,
-                        onLanguageSelected = settingViewModel::onLanguageSelected
-                    )
                     SaveButton(settingViewModel::saveSettings)
                 }
             }
@@ -181,25 +175,6 @@ private fun SectionQuestionCount(
                 rowItems.forEach { n ->
                     QuestionChip(n, selectedCount == n, { onCountSelected(n) }, Modifier.weight(1f))
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SectionLanguage(
-    selectedLanguage: AppLanguage, onLanguageSelected: (AppLanguage) -> Unit
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionHeader(stringResource(R.string.settings_screen_title_app_language), Emerald)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            AppLanguage.entries.forEach { lang ->
-                LanguageCard(
-                    lang,
-                    selectedLanguage == lang,
-                    { onLanguageSelected(lang) },
-                    Modifier.weight(1f)
-                )
             }
         }
     }

@@ -22,16 +22,11 @@ class QuizViewModel(
     private val getQuestion: GetQuestionUseCase,
     private val saveScoreUseCase: SaveScoreUseCase
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(QuizUiState(timeLeft = QUESTION_TIME_SECONDS))
+    private val _uiState = MutableStateFlow(QuizUiState())
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
 
     private var timerJob: Job? = null
     private var feedbackJob: Job? = null
-
-    companion object {
-        private const val QUESTION_TIME_SECONDS = 5
-    }
-
 
     fun loadQuestions() {
         viewModelScope.launch {
@@ -41,7 +36,8 @@ class QuizViewModel(
                 it.copy(
                     questions = questions,
                     isLoading = false,
-                    timeLeft = settings.mode.timeSeconds
+                    timeLeft = settings.mode.timeSeconds,
+                    questionTime = settings.mode.timeSeconds
                 )
             }
             startTimer()
@@ -95,7 +91,7 @@ class QuizViewModel(
             _uiState.update {
                 it.copy(
                     currentIndex = it.currentIndex + 1,
-                    timeLeft = QUESTION_TIME_SECONDS,
+                    timeLeft = state.questionTime,
                     selectedOptionIndex = null,
                     isShowingFeedback = false
                 )
@@ -134,8 +130,12 @@ class QuizViewModel(
     fun resetQuiz() {
         timerJob?.cancel()
         feedbackJob?.cancel()
+        val questionTime = _uiState.value.questionTime
         _uiState.update {
-            QuizUiState(timeLeft = QUESTION_TIME_SECONDS)
+            QuizUiState(
+                timeLeft = questionTime,
+                questionTime = questionTime
+            )
         }
     }
 
@@ -164,6 +164,7 @@ data class QuizUiState(
     val currentIndex: Int = 0,
     val timeLeft: Int = 0,
     val totalScore: Int = 0,
+    val questionTime: Int = 0,
     val selectedOptionIndex: Int? = null,
     val isQuizFinished: Boolean = false,
     val isShowingFeedback: Boolean = false,
