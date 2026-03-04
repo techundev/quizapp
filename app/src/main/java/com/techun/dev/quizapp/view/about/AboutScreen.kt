@@ -1,5 +1,7 @@
 package com.techun.dev.quizapp.view.about
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -27,11 +29,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.techun.dev.quizapp.BuildConfig
 import com.techun.dev.quizapp.R
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
@@ -42,6 +46,7 @@ import com.techun.dev.quizapp.view.core.components.QuizText
 fun AboutScreen(
     onBackClick: () -> Unit
 ) {
+    val context = LocalContext.current
     Scaffold(
         topBar = {
             QuizCenterAlignedTopAppBar(
@@ -134,13 +139,16 @@ fun AboutScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 SocialMediaIcon(
-                    icon = painterResource(id = R.drawable.linkedin_logo), onClick = {})
+                    icon = painterResource(id = R.drawable.linkedin_logo),
+                    onClick = { openUrl(context, "https://www.linkedin.com/in/asantosdev/") })
                 Spacer(modifier = Modifier.width(20.dp))
                 SocialMediaIcon(
-                    icon = painterResource(id = R.drawable.github_logo), onClick = {})
+                    icon = painterResource(id = R.drawable.github_logo),
+                    onClick = { openUrl(context, "https://github.com/TechUn-GT") })
                 Spacer(modifier = Modifier.width(20.dp))
                 SocialMediaIcon(
-                    icon = painterResource(id = R.drawable.fan_page_logo), onClick = {})
+                    icon = painterResource(id = R.drawable.fan_page_logo),
+                    onClick = { openUrl(context, "https://github.com/TechUn-GT") })
             }
             Spacer(modifier = Modifier.weight(1f))
             QuizText(
@@ -151,6 +159,11 @@ fun AboutScreen(
             Spacer(modifier = Modifier.weight(1f))
         }
     }
+}
+
+fun openUrl(context: Context, url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, url.toUri())
+    context.startActivity(intent)
 }
 
 @Composable
