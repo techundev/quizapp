@@ -3,6 +3,7 @@ package com.techun.dev.quizapp.view.home
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -19,11 +20,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -36,12 +41,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.techun.dev.quizapp.R
+import com.techun.dev.quizapp.domain.models.MenuAction
 import com.techun.dev.quizapp.view.core.components.QuizText
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -62,40 +69,26 @@ fun HomeScreen(
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
         ) {
-            HeaderHome()
-            PlayButton()
+            if (isLoading) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                }
+            } else {
+                Spacer(modifier = Modifier.height(20.dp))
+                HeaderHome()
+                Spacer(modifier = Modifier.height(20.dp))
+                PlayButton(onClick = navigateToPlay)
+                Spacer(modifier = Modifier.height(16.dp))
+                SecondaryActionsRow(
+                    onRanking = navigateToRanking,
+                    onSettings = navigateToSettings,
+                    onAbout = navigateToAbout
+                )
+            }
         }
-
-
-//        Box(
-//            modifier = Modifier
-//                .padding(paddingValues)
-//                .fillMaxSize()
-//                .background(MaterialTheme.colorScheme.background),
-//            contentAlignment = Alignment.Center
-//        ) {
-//            if (isLoading) {
-//                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-//            } else {
-//                Column(modifier = Modifier.fillMaxWidth()) {
-//                    QuizButton(
-//                        text = stringResource(R.string.home_screen_action_play),
-//                        onclick = { navigateToPlay() })
-//                    Spacer(modifier = Modifier.height(16.dp))
-//                    QuizButton(
-//                        text = stringResource(R.string.home_screen_action_ranking),
-//                        onclick = { navigateToRanking() })
-//                    Spacer(modifier = Modifier.height(16.dp))
-//                    QuizButton(
-//                        text = stringResource(R.string.home_screen_action_settings),
-//                        onclick = { navigateToSettings() })
-//                    Spacer(modifier = Modifier.height(16.dp))
-//                    QuizButton(
-//                        text = stringResource(R.string.home_screen_action_about),
-//                        onclick = { navigateToAbout() })
-//                }
-//            }
-//        }
     }
 }
 
@@ -104,8 +97,7 @@ fun HeaderHome() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp)
-            .padding(top = 20.dp, bottom = 20.dp),
+            .padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -145,11 +137,10 @@ fun HeaderHome() {
     }
 }
 
-@Preview(showBackground = true)
 @Composable
-fun PlayButton(/*onClick:()-> Unit*/) {
-    val interactionSorce = remember { MutableInteractionSource() }
-    val isPressed by interactionSorce.collectIsPressedAsState()
+fun PlayButton(onClick: () -> Unit) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
 
     val scale by animateFloatAsState(
         targetValue = if (isPressed) 0.97f else 1f,
@@ -176,10 +167,8 @@ fun PlayButton(/*onClick:()-> Unit*/) {
                 MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
                 MaterialTheme.shapes.large
             )
-            .clickable(interactionSource = interactionSorce, indication = null) {/*onClick()*/ }
-            .padding( 30.dp)
-        ,
-        contentAlignment = Alignment.Center) {
+            .clickable(interactionSource = interactionSource, indication = null) { onClick() }
+            .padding(30.dp), contentAlignment = Alignment.Center) {
 
         Box(
             modifier = Modifier
@@ -235,5 +224,97 @@ fun PlayButton(/*onClick:()-> Unit*/) {
                 modifier = Modifier.size(20.dp)
             )
         }
+    }
+}
+
+@Composable
+fun SecondaryActionsRow(
+    onRanking: () -> Unit,
+    onSettings: () -> Unit,
+    onAbout: () -> Unit
+) {
+    val actions = listOf(
+        MenuAction(
+            "Ranking",
+            Icons.Default.EmojiEvents,
+            MaterialTheme.colorScheme.secondary,
+            onRanking
+        ),
+        MenuAction(
+            "Ajustes",
+            Icons.Default.Settings,
+            MaterialTheme.colorScheme.primary,
+            onSettings
+        ),
+        MenuAction("Acerca de", Icons.Default.Info, MaterialTheme.colorScheme.tertiary, onAbout),
+    )
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
+        // ↑ spacedBy con Alignment.CenterHorizontally centra el grupo completo
+    ) {
+        actions.forEach { action ->
+            SecondaryActionChip(action = action, modifier = Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun SecondaryActionChip(action: MenuAction, modifier: Modifier) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.93f else 1f,
+        animationSpec = spring(stiffness = Spring.StiffnessMedium),
+        label = "chipScale"
+    )
+    val bgAlpha by animateFloatAsState(
+        targetValue = if (isPressed) 0.22f else 0.12f,
+        animationSpec = tween(150),
+        label = "chipBg"
+    )
+
+    Column(
+        modifier = modifier
+            .width(88.dp)
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .clip(MaterialTheme.shapes.large)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null
+            ) { action.onClick() }
+            .background(action.accentColor.copy(alpha = bgAlpha))
+            .border(1.5.dp, action.accentColor.copy(alpha = 0.35f), MaterialTheme.shapes.large)
+            .padding(vertical = 16.dp, horizontal = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(52.dp)
+                .clip(MaterialTheme.shapes.medium)
+                .background(action.accentColor.copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = action.icon,
+                contentDescription = action.label,
+                tint = action.accentColor,
+                modifier = Modifier.size(28.dp)
+            )
+        }
+
+        QuizText(
+            text = action.label,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+            maxLines = 1
+        )
     }
 }
