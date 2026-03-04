@@ -103,7 +103,7 @@ fun HeaderHome() {
     ) {
         Column {
             QuizText(
-                text = "Bienvenido 👋".uppercase(),
+                text = stringResource(R.string.home_screen_grettings).uppercase(),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.45f),
                 fontSize = 16.sp,
@@ -211,7 +211,7 @@ fun PlayButton(onClick: () -> Unit) {
                     letterSpacing = (-0.5).sp
                 )
                 QuizText(
-                    text = "Iniciar nueva partida",
+                    text = stringResource(R.string.home_screen_action_play_description),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f),
                     fontWeight = FontWeight.SemiBold
@@ -235,18 +235,23 @@ fun SecondaryActionsRow(
 ) {
     val actions = listOf(
         MenuAction(
-            "Ranking",
+            stringResource(R.string.home_screen_action_ranking),
             Icons.Default.EmojiEvents,
             MaterialTheme.colorScheme.secondary,
             onRanking
         ),
         MenuAction(
-            "Ajustes",
+            stringResource(R.string.home_screen_action_settings),
             Icons.Default.Settings,
             MaterialTheme.colorScheme.primary,
             onSettings
         ),
-        MenuAction("Acerca de", Icons.Default.Info, MaterialTheme.colorScheme.tertiary, onAbout),
+        MenuAction(
+            stringResource(R.string.home_screen_action_about),
+            Icons.Default.Info,
+            MaterialTheme.colorScheme.tertiary,
+            onAbout
+        ),
     )
 
     Row(
@@ -254,7 +259,6 @@ fun SecondaryActionsRow(
             .fillMaxWidth()
             .padding(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
-        // ↑ spacedBy con Alignment.CenterHorizontally centra el grupo completo
     ) {
         actions.forEach { action ->
             SecondaryActionChip(action = action, modifier = Modifier.weight(1f))

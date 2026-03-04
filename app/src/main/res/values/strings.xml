@@ -34,4 +34,7 @@
     <string name="home_screen_action_ranking">Ranking</string>
     <string name="home_screen_action_settings">Ajustes</string>
     <string name="home_screen_action_about">Acerca de</string>
+    <string name="home_screen_action_play_description">Iniciar nueva partida</string>
+    <string name="home_screen_grettings">Bienvenido 👋</string>
+    <string name="home_screen_welcome_back">Bienvenido de vuelta</string>
 </resources>
