@@ -31,49 +31,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.techun.dev.quizapp.domain.models.AppLanguage
+import com.techun.dev.quizapp.R
 import com.techun.dev.quizapp.domain.models.QuizMode
 import com.techun.dev.quizapp.domain.models.QuizModeInfo
 import com.techun.dev.quizapp.view.core.components.QuizButton
 import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.core.components.QuizTopAppBar
-import com.techun.dev.quizapp.view.settings.components.LanguageCard
 import com.techun.dev.quizapp.view.settings.components.QuestionChip
 import com.techun.dev.quizapp.view.settings.components.QuizModeCard
 import org.koin.compose.viewmodel.koinViewModel
-
-private val quizModes = listOf(
-    QuizModeInfo(
-        QuizMode.PRACTICE,
-        Icons.Default.Edit,
-        "Práctica",
-        "Sin límite de tiempo, con pistas",
-        PracticeGreen,
-        PracticeGreenBg
-    ),
-    QuizModeInfo(
-        QuizMode.EXAM,
-        Icons.Default.Star,
-        "Examen",
-        "Condiciones reales de evaluación",
-        ExamBlue,
-        ExamBlueBg
-    ),
-    QuizModeInfo(
-        QuizMode.SPEED,
-        Icons.Default.PlayArrow,
-        "Velocidad",
-        "Contra reloj, máxima adrenalina",
-        SpeedOrange,
-        SpeedOrangeBg
-    ),
-)
-
-private val questionOptions = listOf(5, 10, 15, 20, 25, 30)
 
 @Composable
 fun SettingScreen(
@@ -81,10 +52,36 @@ fun SettingScreen(
 ) {
     val uiState by settingViewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-
+    val settingsSaved = stringResource(R.string.settings_screen_settings_saved)
+    val quizModes = listOf(
+        QuizModeInfo(
+            QuizMode.PRACTICE,
+            Icons.Default.Edit,
+            stringResource(R.string.settings_screen_relaxed_title),
+            stringResource(R.string.settings_screen_relaxed_desc),
+            PracticeGreen,
+            PracticeGreenBg
+        ),
+        QuizModeInfo(
+            QuizMode.EXAM,
+            Icons.Default.Star,
+            stringResource(R.string.settings_screen_normal_title),
+            stringResource(R.string.settings_screen_normal_desc),
+            ExamBlue,
+            ExamBlueBg
+        ),
+        QuizModeInfo(
+            QuizMode.SPEED,
+            Icons.Default.PlayArrow,
+            stringResource(R.string.settings_screen_speed_title),
+            stringResource(R.string.settings_screen_speed_desc),
+            SpeedOrange,
+            SpeedOrangeBg
+        ),
+    )
     LaunchedEffect(uiState.showSavedFeedback) {
         if (uiState.showSavedFeedback) {
-            snackbarHostState.showSnackbar("¡Ajustes guardados!")
+            snackbarHostState.showSnackbar(settingsSaved)
             settingViewModel.onFeedbackShown()
         }
     }
@@ -104,7 +101,6 @@ fun SettingScreen(
                     .verticalScroll(rememberScrollState())
             ) {
 
-                // SECCIONES
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -113,16 +109,13 @@ fun SettingScreen(
                     verticalArrangement = Arrangement.spacedBy(20.dp)
                 ) {
                     SectionQuizMode(
+                        quizModes = quizModes,
                         selectedMode = uiState.selectedMode,
                         onModeSelected = settingViewModel::onModeSelected
                     )
                     SectionQuestionCount(
                         selectedCount = uiState.selectedCount,
                         onCountSelected = settingViewModel::onCountSelected
-                    )
-                    SectionLanguage(
-                        selectedLanguage = uiState.selectedLanguage,
-                        onLanguageSelected = settingViewModel::onLanguageSelected
                     )
                     SaveButton(settingViewModel::saveSettings)
                 }
@@ -133,10 +126,10 @@ fun SettingScreen(
 
 @Composable
 private fun SectionQuizMode(
-    selectedMode: QuizMode, onModeSelected: (QuizMode) -> Unit
+    selectedMode: QuizMode, onModeSelected: (QuizMode) -> Unit, quizModes: List<QuizModeInfo>
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionHeader("Modalidad del Quiz", Indigo)
+        SectionHeader(stringResource(R.string.settings_screen_title_quiz_mode), Indigo)
         quizModes.forEach { info ->
             QuizModeCard(info, selectedMode == info.mode) { onModeSelected(info.mode) }
         }
@@ -147,6 +140,8 @@ private fun SectionQuizMode(
 private fun SectionQuestionCount(
     selectedCount: Int, onCountSelected: (Int) -> Unit
 ) {
+    val questionOptions = listOf(5, 10, 15, 20, 25, 30)
+
     Column(
         Modifier
             .fillMaxWidth()
@@ -156,7 +151,7 @@ private fun SectionQuestionCount(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            SectionHeader("Cantidad de Preguntas", Amber)
+            SectionHeader(stringResource(R.string.settings_screen_title_quistion_count), Amber)
             Spacer(Modifier.weight(1f))
 
             Box(
@@ -186,29 +181,9 @@ private fun SectionQuestionCount(
 }
 
 @Composable
-private fun SectionLanguage(
-    selectedLanguage: AppLanguage, onLanguageSelected: (AppLanguage) -> Unit
-) {
-    val isSpanish = selectedLanguage == AppLanguage.SPANISH
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionHeader("Idioma de la App", Emerald)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            AppLanguage.entries.forEach { lang ->
-                LanguageCard(
-                    lang,
-                    selectedLanguage == lang,
-                    { onLanguageSelected(lang) },
-                    Modifier.weight(1f)
-                )
-            }
-        }
-    }
-}
-
-@Composable
 private fun SaveButton(onClick: () -> Unit) {
     QuizButton(
-        text = "Guardar Ajustes",
+        text = stringResource(R.string.settings_screen_save_settings),
         onclick = onClick,
         Modifier
             .fillMaxWidth()

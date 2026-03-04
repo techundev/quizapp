@@ -2,7 +2,6 @@ package com.techun.dev.quizapp.view.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.techun.dev.quizapp.domain.models.AppLanguage
 import com.techun.dev.quizapp.domain.models.QuizMode
 import com.techun.dev.quizapp.domain.models.QuizSettings
 import com.techun.dev.quizapp.domain.usecases.GetSettingsUseCase
@@ -29,8 +28,7 @@ class SettingViewModel(
             _uiState.update {
                 it.copy(
                     selectedMode = settings.mode,
-                    selectedCount = settings.questionCount,
-                    selectedLanguage = settings.language
+                    selectedCount = settings.questionCount
                 )
             }
         }
@@ -40,8 +38,7 @@ class SettingViewModel(
         saveSettingsUseCase(
             QuizSettings(
                 mode = _uiState.value.selectedMode,
-                questionCount = _uiState.value.selectedCount,
-                language = _uiState.value.selectedLanguage
+                questionCount = _uiState.value.selectedCount
             )
         )
         _uiState.update { it.copy(showSavedFeedback = true) }
@@ -59,12 +56,6 @@ class SettingViewModel(
         }
     }
 
-    fun onLanguageSelected(language: AppLanguage) {
-        _uiState.update {
-            it.copy(selectedLanguage = language)
-        }
-    }
-
     fun onFeedbackShown() {
         _uiState.update {
             it.copy(showSavedFeedback = false)
@@ -75,7 +66,6 @@ class SettingViewModel(
 data class SettingsUiState(
     val selectedMode: QuizMode = QuizMode.PRACTICE,
     val selectedCount: Int = 10,
-    val selectedLanguage: AppLanguage = AppLanguage.SPANISH,
     val showSavedFeedback: Boolean = false,
     val errorMessage: String? = null
 )

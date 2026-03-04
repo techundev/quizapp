@@ -5,8 +5,6 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-
-import com.techun.dev.quizapp.domain.models.AppLanguage
 import com.techun.dev.quizapp.domain.models.QuizMode
 import com.techun.dev.quizapp.domain.models.QuizSettings
 import kotlinx.coroutines.flow.Flow
@@ -23,8 +21,7 @@ class SettingsDataStore(private val dataStore: DataStore<Preferences>) {
     val settingsFlow: Flow<QuizSettings> = dataStore.data.map { prefs ->
         QuizSettings(
             mode = QuizMode.valueOf(prefs[KEY_MODE] ?: QuizMode.PRACTICE.name),
-            questionCount = prefs[KEY_COUNT] ?: 10,
-            language = AppLanguage.valueOf(prefs[KEY_LANGUAGE] ?: AppLanguage.SPANISH.name)
+            questionCount = prefs[KEY_COUNT] ?: 10
         )
     }
 
@@ -32,7 +29,6 @@ class SettingsDataStore(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { prefs ->
             prefs[KEY_MODE] = settings.mode.name
             prefs[KEY_COUNT] = settings.questionCount
-            prefs[KEY_LANGUAGE] = settings.language.name
         }
     }
 }

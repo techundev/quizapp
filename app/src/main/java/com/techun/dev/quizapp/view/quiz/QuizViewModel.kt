@@ -5,38 +5,39 @@ import androidx.lifecycle.viewModelScope
 import com.techun.dev.quizapp.domain.models.Question
 import com.techun.dev.quizapp.domain.models.UserScore
 import com.techun.dev.quizapp.domain.usecases.GetQuestionUseCase
+import com.techun.dev.quizapp.domain.usecases.GetSettingsUseCase
 import com.techun.dev.quizapp.domain.usecases.SaveScoreUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 
 class QuizViewModel(
+    private val getSettingsUseCase: GetSettingsUseCase,
     private val getQuestion: GetQuestionUseCase,
     private val saveScoreUseCase: SaveScoreUseCase
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(QuizUiState(timeLeft = QUESTION_TIME_SECONDS))
+    private val _uiState = MutableStateFlow(QuizUiState())
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
 
     private var timerJob: Job? = null
     private var feedbackJob: Job? = null
 
-    companion object {
-        private const val QUESTION_TIME_SECONDS = 5
-    }
-
-
     fun loadQuestions() {
-        if (_uiState.value.questions.isNotEmpty()) return
         viewModelScope.launch {
-            val questions = getQuestion()
+            val settings = getSettingsUseCase().first()
+            val questions = getQuestion(settings.questionCount)
             _uiState.update {
                 it.copy(
-                    questions = questions, isLoading = false
+                    questions = questions,
+                    isLoading = false,
+                    timeLeft = settings.mode.timeSeconds,
+                    questionTime = settings.mode.timeSeconds
                 )
             }
             startTimer()
@@ -90,7 +91,7 @@ class QuizViewModel(
             _uiState.update {
                 it.copy(
                     currentIndex = it.currentIndex + 1,
-                    timeLeft = QUESTION_TIME_SECONDS,
+                    timeLeft = state.questionTime,
                     selectedOptionIndex = null,
                     isShowingFeedback = false
                 )
@@ -129,8 +130,12 @@ class QuizViewModel(
     fun resetQuiz() {
         timerJob?.cancel()
         feedbackJob?.cancel()
+        val questionTime = _uiState.value.questionTime
         _uiState.update {
-            QuizUiState(timeLeft = QUESTION_TIME_SECONDS)
+            QuizUiState(
+                timeLeft = questionTime,
+                questionTime = questionTime
+            )
         }
     }
 
@@ -159,6 +164,7 @@ data class QuizUiState(
     val currentIndex: Int = 0,
     val timeLeft: Int = 0,
     val totalScore: Int = 0,
+    val questionTime: Int = 0,
     val selectedOptionIndex: Int? = null,
     val isQuizFinished: Boolean = false,
     val isShowingFeedback: Boolean = false,

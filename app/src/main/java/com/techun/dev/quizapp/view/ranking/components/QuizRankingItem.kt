@@ -24,9 +24,9 @@ import com.techun.dev.quizapp.view.core.components.QuizText
 @Composable
 fun QuizRankingItem(position: Int, name: String, points: Int) {
     val medalColor = when (position) {
-        1 -> Color(0xFFFFD700) // Oro
-        2 -> Color(0xFFC0C0C0) // Plata
-        3 -> Color(0xFFCD7F32) // Bronce
+        1 -> Color(0xFFFFD700)
+        2 -> Color(0xFFC0C0C0)
+        3 -> Color(0xFFCD7F32)
         else -> MaterialTheme.colorScheme.outline
     }
 

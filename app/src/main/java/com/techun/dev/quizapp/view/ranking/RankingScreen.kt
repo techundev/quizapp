@@ -20,8 +20,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.techun.dev.quizapp.R
 import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.ranking.components.QuizRankingItem
 import com.techun.dev.quizapp.view.ranking.components.RankingTopAppBar
@@ -54,7 +56,7 @@ fun RankingScreen(
                         modifier = Modifier.size(64.dp)
                     )
                     QuizText(
-                        text = "No hay puntuaciones aún",
+                        text = stringResource(R.string.ranking_screen_empty_data),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
                     )

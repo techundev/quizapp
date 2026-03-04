@@ -1,3 +1,37 @@
 <resources>
     <string name="app_name">QuizApp</string>
+    <string name="about_screen_title_stack">Stack Tecnológico</string>
+    <string name="about_screen_language_title">Lenguaje</string>
+    <string name="about_screen_title_ui">UI</string>
+    <string name="about_screen_title_architecture">Arquitectura</string>
+    <string name="about_screen_title_pesistance">Persistencia</string>
+    <string name="about_screen_title_async">Asincronía</string>
+    <string name="about_screen_description_project">Este proyecto forma parte de la Carrera Técnica en Desarrollo Android, diseñada para enseñar gestión de estados, timers y persistencia de datos.</string>
+    <string name="about_screen_version">Versión %1$s</string>
+    <string name="settings_screen_title_quiz_mode">Modalidad del Quiz</string>
+    <string name="settings_screen_title_quistion_count">Cantidad de Preguntas</string>
+    <string name="settings_screen_title_app_language">Idioma de la App</string>
+    <string name="settings_screen_save_settings">Guardar Ajustes</string>
+    <string name="settings_screen_settings_saved">¡Ajustes guardados!</string>
+    <string name="settings_screen_relaxed_title">Relajado</string>
+    <string name="settings_screen_relaxed_desc">30s por pregunta, sin presión</string>
+    <string name="settings_screen_normal_title">Normal</string>
+    <string name="settings_screen_normal_desc">20s por pregunta, el clásico</string>
+    <string name="settings_screen_speed_title">Desafío</string>
+    <string name="settings_screen_speed_desc">10s por pregunta, ¿te atreves?</string>
+    <string name="ranking_screen_empty_data">No hay puntuaciones aún</string>
+    <string name="ranking_screen_top_scores">TOP 10 RANKING</string>
+    <string name="save_score_dialog_title">¡Quiz Terminado!</string>
+    <string name="save_score_dialog_description">Ingresa tu nombre para guardar tu puntuación</string>
+    <string name="save_score_dialog_text_field_label">Tu nombre...</string>
+    <string name="save_score_dialog_btn_save">Guardar y ver Ranking</string>
+    <string name="exit_dialog_title">¿Salir del quiz?</string>
+    <string name="exit_dialog_description">Si sales ahora, no se guardará ningún progreso ni puntuación.</string>
+    <string name="exit_dialog_button_positive">Continuar</string>
+    <string name="exit_dialog_button_exit">Salir</string>
+    <string name="quiz_error_screen_button_back">Regresar al inicio</string>
+    <string name="home_screen_action_play">Jugar</string>
+    <string name="home_screen_action_ranking">Ranking</string>
+    <string name="home_screen_action_settings">Ajustes</string>
+    <string name="home_screen_action_about">Acerca de</string>
 </resources>

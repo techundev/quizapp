@@ -6,8 +6,8 @@ import com.techun.dev.quizapp.domain.repository.QuizRepository
 class GetQuestionUseCase(
     private val repository: QuizRepository
 ) {
-    suspend operator fun invoke(): List<Question> {
+    suspend operator fun invoke(count: Int = 10): List<Question> {
 
-        return  repository.getRandomQuestions()
+        return  repository.getRandomQuestions(count)
     }
 }

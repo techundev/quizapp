@@ -180,5 +180,55 @@ object DataSource {
             ),
             correctAnswerIndex = 1
         ),
+        Question(
+            text = "¿Quién fue el primer director de Hogwarts conocido?",
+            imageUrl = "https://m.media-amazon.com/images/S/pv-target-images/83baa6f086a496d5cc5fb9ad2461a163158d0ff7ce2bc0a6aa491d37cc61efde._SX1080_FMjpg_.jpg",
+            options = listOf(
+                "Phineas Nigellus", "Armando Dippet", "Albus Dumbledore", "Rowena Ravenclaw"
+            ),
+            correctAnswerIndex = 1
+        ),
+        Question(
+            text = "¿Cómo se llama la estación de tren mágica?",
+            imageUrl = "https://revistaplaneo.cl/wp-content/uploads/2023/05/Im_4-3.jpg",
+            options = listOf("King's Cross", "Paddington", "Waterloo", "Victoria"),
+            correctAnswerIndex = 0
+        ),
+        Question(
+            text = "¿Qué es un Horrocrux?",
+            imageUrl = "https://blog.erikstore.com/wp-content/uploads/2024/11/HORROCRUXES.jpg",
+            options = listOf("Una varita", "Un fragmento de alma", "Una poción", "Un hechizo"),
+            correctAnswerIndex = 1
+        ),
+        Question(
+            text = "¿Quién es 'Ojoloco'?",
+            imageUrl = "https://i.pinimg.com/736x/7e/d7/73/7ed773fdc4db448afcc34835f8d70498.jpg",
+            options = listOf(
+                "Albus Dumbledore", "Remus Lupin", "Alastor Moody", "Kingsley Shacklebolt"
+            ),
+            correctAnswerIndex = 2
+        ),
+        Question(
+            text = "¿Qué dulce hace que saltes como rana?",
+            imageUrl = "https://okdiario.com/img/2021/11/10/grageas-o-la-rana-de-chocolate-que-debes-probar-como-hizo-harry-potter.jpg",
+            options = listOf(
+                "Grageas", "Ranas de Chocolate", "Varitas de Regaliz", "Moscas de Café"
+            ),
+            correctAnswerIndex = 1
+        ),
+        Question(
+            text = "¿Cómo se llama el bus para magos?",
+            imageUrl = "https://minicarfilms.com/wp-content/uploads/2024/09/minicarfilms-harry-potter-autobus-noctambulo-02.jpg",
+            options = listOf("Bus Noctámbulo", "Magic Bus", "Expreso de Hogwarts", "Vuelo 714"),
+            correctAnswerIndex = 0
+        ),
+        Question(
+            text = "¿Quién es el autor de 'Animales Fantásticos'?",
+            imageUrl = "https://www.aceprensa.com/wp-content/uploads/2016/11/259316-0-683x1024.jpg",
+            options = listOf(
+                "Gilderoy Lockhart", "Newt Scamander", "Bathilda Bagshot", "Rita Skeeter"
+            ),
+            correctAnswerIndex = 1
+        ),
     )
 }
