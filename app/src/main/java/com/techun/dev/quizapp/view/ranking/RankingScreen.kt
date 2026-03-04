@@ -24,9 +24,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.techun.dev.quizapp.R
+import com.techun.dev.quizapp.view.core.components.QuizCenterAlignedTopAppBar
 import com.techun.dev.quizapp.view.core.components.QuizText
 import com.techun.dev.quizapp.view.ranking.components.QuizRankingItem
-import com.techun.dev.quizapp.view.ranking.components.RankingTopAppBar
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -36,7 +36,11 @@ fun RankingScreen(
     val uiState by rankingViewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
-        topBar = { RankingTopAppBar(onBackClicked = { onBackClick() }) }) { paddingValues ->
+        topBar = {
+            QuizCenterAlignedTopAppBar(
+                title = stringResource(R.string.ranking_screen_top_scores),
+                onBackClicked = { onBackClick() })
+        }) { paddingValues ->
         if (uiState.scores.isEmpty()) {
             Box(
                 modifier = Modifier

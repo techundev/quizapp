@@ -35,8 +35,8 @@ import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.BuildConfig
 import com.techun.dev.quizapp.R
 import com.techun.dev.quizapp.view.core.components.QuizAsyncImage
+import com.techun.dev.quizapp.view.core.components.QuizCenterAlignedTopAppBar
 import com.techun.dev.quizapp.view.core.components.QuizText
-import com.techun.dev.quizapp.view.core.components.QuizTopAppBar
 
 @Composable
 fun AboutScreen(
@@ -44,7 +44,9 @@ fun AboutScreen(
 ) {
     Scaffold(
         topBar = {
-            QuizTopAppBar(onBackClicked = { onBackClick() })
+            QuizCenterAlignedTopAppBar(
+                title = stringResource(R.string.home_screen_action_about),
+                onBackClicked = { onBackClick() })
         }) { paddingValues ->
         val appVersion = BuildConfig.VERSION_NAME
         Column(

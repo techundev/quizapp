@@ -41,7 +41,7 @@ import com.techun.dev.quizapp.domain.models.QuizMode
 import com.techun.dev.quizapp.domain.models.QuizModeInfo
 import com.techun.dev.quizapp.view.core.components.QuizButton
 import com.techun.dev.quizapp.view.core.components.QuizText
-import com.techun.dev.quizapp.view.core.components.QuizTopAppBar
+import com.techun.dev.quizapp.view.core.components.QuizCenterAlignedTopAppBar
 import com.techun.dev.quizapp.view.settings.components.QuestionChip
 import com.techun.dev.quizapp.view.settings.components.QuizModeCard
 import org.koin.compose.viewmodel.koinViewModel
@@ -87,7 +87,7 @@ fun SettingScreen(
     }
 
     Scaffold(topBar = {
-        QuizTopAppBar(onBackClicked = { onBackClick() })
+        QuizCenterAlignedTopAppBar(title = stringResource(R.string.home_screen_action_settings),  onBackClicked = { onBackClick() })
     }, snackbarHost = { SnackbarHost(snackbarHostState) }) { paddingValues ->
         Box(
             modifier = Modifier
