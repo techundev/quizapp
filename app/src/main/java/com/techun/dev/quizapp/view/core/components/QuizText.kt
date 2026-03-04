@@ -11,6 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.TextUnit.Companion
 
 @Composable
 fun QuizText(
@@ -18,6 +19,7 @@ fun QuizText(
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onBackground,
     fontSize: TextUnit = TextUnit.Unspecified,
+    letterSpacing: TextUnit = TextUnit.Unspecified,
     fontWeight: FontWeight? = null,
     textAlign: TextAlign? = null,
     maxLines: Int = Int.MAX_VALUE,
@@ -30,6 +32,7 @@ fun QuizText(
         color = color,
         style = style,
         fontSize = fontSize,
+        letterSpacing = letterSpacing,
         textAlign = textAlign,
         fontWeight = fontWeight,
         overflow = TextOverflow.Ellipsis,

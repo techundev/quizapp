@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.data.datastore
+package com.techun.dev.quizapp.data.datastore.settings
 
 import com.techun.dev.quizapp.domain.models.QuizSettings
 import com.techun.dev.quizapp.domain.repository.SettingsRepository

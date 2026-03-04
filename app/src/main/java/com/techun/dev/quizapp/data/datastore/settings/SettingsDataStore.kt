@@ -1,4 +1,4 @@
-package com.techun.dev.quizapp.data.datastore
+package com.techun.dev.quizapp.data.datastore.settings
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -15,7 +15,6 @@ class SettingsDataStore(private val dataStore: DataStore<Preferences>) {
     companion object {
         val KEY_MODE = stringPreferencesKey("quiz_mode")
         val KEY_COUNT = intPreferencesKey("question_count")
-        val KEY_LANGUAGE = stringPreferencesKey("app_language")
     }
 
     val settingsFlow: Flow<QuizSettings> = dataStore.data.map { prefs ->

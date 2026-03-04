@@ -7,13 +7,17 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.room.Room
 import com.techun.dev.quizapp.data.database.QuizDatabase
 import com.techun.dev.quizapp.data.database.QuizRepositoryImpl
-import com.techun.dev.quizapp.data.datastore.SettingsDataStore
-import com.techun.dev.quizapp.data.datastore.SettingsRepositoryImpl
+import com.techun.dev.quizapp.data.datastore.greetings.GreetingsDataStore
+import com.techun.dev.quizapp.data.datastore.greetings.GreetingsRepositoryImpl
+import com.techun.dev.quizapp.data.datastore.settings.SettingsDataStore
+import com.techun.dev.quizapp.data.datastore.settings.SettingsRepositoryImpl
+import com.techun.dev.quizapp.domain.repository.GreetingsRepository
 import com.techun.dev.quizapp.domain.repository.QuizRepository
 import com.techun.dev.quizapp.domain.repository.SettingsRepository
 import com.techun.dev.quizapp.domain.usecases.GetQuestionUseCase
 import com.techun.dev.quizapp.domain.usecases.GetSettingsUseCase
 import com.techun.dev.quizapp.domain.usecases.GetTopScoresUseCase
+import com.techun.dev.quizapp.domain.usecases.GetGreetingsMessageUseCase
 import com.techun.dev.quizapp.domain.usecases.LoadQuestionUseCase
 import com.techun.dev.quizapp.domain.usecases.SaveScoreUseCase
 import com.techun.dev.quizapp.domain.usecases.SaveSettingsUseCase
@@ -57,6 +61,13 @@ val rankingModule = module {
 }
 
 val homeModule = module {
+    single {
+        GreetingsDataStore(
+            dataStore = androidContext().provideQuizSettingsDataStore("greetings_data")
+        )
+    }
+    singleOf(::GreetingsRepositoryImpl) { bind<GreetingsRepository>() }
+    factoryOf(::GetGreetingsMessageUseCase)
     factoryOf(::LoadQuestionUseCase)
     viewModelOf(::HomeViewModel)
 }
