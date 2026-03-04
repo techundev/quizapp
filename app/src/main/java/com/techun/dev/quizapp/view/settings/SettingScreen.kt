@@ -87,7 +87,7 @@ fun SettingScreen(
     }
 
     Scaffold(topBar = {
-        QuizCenterAlignedTopAppBar(title = stringResource(R.string.home_screen_action_settings),  onBackClicked = { onBackClick() })
+        QuizCenterAlignedTopAppBar(title = stringResource(R.string.home_screen_action_settings).uppercase(),  onBackClicked = { onBackClick() })
     }, snackbarHost = { SnackbarHost(snackbarHostState) }) { paddingValues ->
         Box(
             modifier = Modifier

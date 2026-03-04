@@ -50,7 +50,7 @@ fun AboutScreen(
     Scaffold(
         topBar = {
             QuizCenterAlignedTopAppBar(
-                title = stringResource(R.string.home_screen_action_about),
+                title = stringResource(R.string.home_screen_action_about).uppercase(),
                 onBackClicked = { onBackClick() })
         }) { paddingValues ->
         val appVersion = BuildConfig.VERSION_NAME
