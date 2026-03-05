@@ -2,4 +2,10 @@
 <resources>
 
     <style name="Theme.QuizApp" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.QuizApp.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0D1117</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/logo_splash_screen</item>
+        <item name="postSplashScreenTheme">@style/Theme.QuizApp</item>
+    </style>
 </resources>

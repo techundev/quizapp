@@ -1,21 +1,37 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# --- 1. KOTLIN & COROUTINES ---
+-keepattributes *Annotation*, InnerClasses, Signature, Exception
+-dontwarn kotlinx.coroutines.**
+-keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# --- 2. COMPOSE ---
+-keepclassmembers class * {
+    @androidx.compose.runtime.Composable *;
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# --- 3. KOIN ---
+-keep class org.koin.** { *; }
+-dontwarn org.koin.**
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# --- 4. KOTLINX SERIALIZATION ---
+-keepclassmembers class * {
+    @kotlinx.serialization.Serializable *;
+}
+-keep class kotlinx.serialization.** { *; }
+
+# --- 5. ROOM ---
+-keep class * extends androidx.room.RoomDatabase
+-keepclassmembers @androidx.room.Entity class * { *; }
+-keepclassmembers @androidx.room.Dao class * { *; }
+-dontwarn androidx.room.**
+
+# --- 6. DATASTORE ---
+-keep class androidx.datastore.** { *; }
+-dontwarn androidx.datastore.**
+
+# --- 7. COIL ---
+-dontwarn coil.**
+-keep class coil.** { *; }
+
+# --- 8. MODELOS DE DOMINIO Y ENTIDADES ---
+-keep class com.techun.dev.quizapp.data.local.entity.** { *; }
+-keep class com.techun.dev.quizapp.domain.models.** { *; }
