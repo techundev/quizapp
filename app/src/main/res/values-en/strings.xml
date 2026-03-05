@@ -20,7 +20,7 @@
     <string name="settings_screen_speed_title">Challenge</string>
     <string name="settings_screen_speed_desc">10s per question, do you dare?</string>
     <string name="ranking_screen_empty_data">No scores yet</string>
-    <string name="ranking_screen_top_scores">TOP 10 RANKING</string>
+    <string name="ranking_screen_top_scores">Top 10 Ranking</string>
     <string name="save_score_dialog_title">Quiz Finished!</string>
     <string name="save_score_dialog_description">Enter your name to save your score</string>
     <string name="save_score_dialog_text_field_label">Enter your name</string>
