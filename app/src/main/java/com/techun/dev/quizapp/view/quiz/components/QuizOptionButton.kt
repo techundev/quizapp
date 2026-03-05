@@ -2,8 +2,8 @@ package com.techun.dev.quizapp.view.quiz.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -11,15 +11,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.techun.dev.quizapp.domain.models.OptionState
 import com.techun.dev.quizapp.view.core.components.QuizText
 
 @Composable
 fun QuizOptionButton(
+    modifier: Modifier = Modifier,
     text: String,
     optionState: OptionState = OptionState.Neutral,
-    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     val backgroundColor by animateColorAsState(
@@ -44,8 +45,8 @@ fun QuizOptionButton(
 
     Button(
         onClick = onClick,
-        modifier = modifier.height(56.dp),
-        shape = CircleShape,
+        modifier = modifier.heightIn(min = 56.dp),
+        shape = MaterialTheme.shapes.medium,
         enabled = isEnabled,
         colors = ButtonDefaults.buttonColors(
             containerColor = backgroundColor,
@@ -58,6 +59,11 @@ fun QuizOptionButton(
             color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
         )
     ) {
-        QuizText(text = text, style = MaterialTheme.typography.bodyMedium)
+        QuizText(
+            modifier = Modifier.padding(vertical = 4.dp),
+            text = text,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyMedium
+        )
     }
 }

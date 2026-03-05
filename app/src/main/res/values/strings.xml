@@ -23,11 +23,11 @@
     <string name="ranking_screen_top_scores">TOP 10 RANKING</string>
     <string name="save_score_dialog_title">¡Quiz Terminado!</string>
     <string name="save_score_dialog_description">Ingresa tu nombre para guardar tu puntuación</string>
-    <string name="save_score_dialog_text_field_label">Tu nombre...</string>
-    <string name="save_score_dialog_btn_save">Guardar y ver Ranking</string>
+    <string name="save_score_dialog_text_field_label">Ingresa tu nombre</string>
+    <string name="save_score_dialog_btn_save">Guardar</string>
     <string name="exit_dialog_title">¿Salir del quiz?</string>
     <string name="exit_dialog_description">Si sales ahora, no se guardará ningún progreso ni puntuación.</string>
-    <string name="exit_dialog_button_positive">Continuar</string>
+    <string name="exit_dialog_button_positive">Ok</string>
     <string name="exit_dialog_button_exit">Salir</string>
     <string name="quiz_error_screen_button_back">Regresar al inicio</string>
     <string name="home_screen_action_play">Jugar</string>
