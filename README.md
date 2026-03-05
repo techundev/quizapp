@@ -165,11 +165,7 @@ implementation("androidx.navigation:navigation-compose:2.x.x")
 
 ¿Quieres probar la app sin compilar el proyecto? Descarga directamente el APK:
 
-<p align="center">
-  <a href="https://github.com/tu-usuario/QuizApp/releases/latest">
-    <img src="https://img.shields.io/badge/⬇️%20Descargar%20APK-4285F4?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK"/>
-  </a>
-</p>
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK_v1.0.0-FFD700?style=for-the-badge&logo=android&logoColor=white)](https://drive.google.com/uc?export=download&id=1VM1kK4zuvuDBLEUH0gvzyGH6TgmgpGU0)
 
 > **Nota:** Es necesario habilitar la instalación de fuentes desconocidas en tu dispositivo Android.  
 > `Ajustes → Seguridad → Instalar apps desconocidas`
